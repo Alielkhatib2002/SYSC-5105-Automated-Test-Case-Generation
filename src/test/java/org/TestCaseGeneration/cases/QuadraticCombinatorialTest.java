@@ -1,14 +1,14 @@
 package org.TestCaseGeneration.cases;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Stream;
+
+import static org.TestCaseGeneration.cases.Quadratic.solveQuadratic;
 
 class QuadraticCombinatorialTest {
 
@@ -22,9 +22,51 @@ class QuadraticCombinatorialTest {
      * @return pairwise input stream
      */
     public static Stream<Arguments> generatePairwiseInputs() {
-        Set<List<Double>> setOfPairs = generatePairs();
+        Map<List<Double>, Integer> pairCoverageMap = generatePairs();
 
-        return null;
+        Set<List<Double>> keySet = pairCoverageMap.keySet();
+        Set<List<Double>> testCaseInputs = new HashSet<>();
+
+        int aIndex = 0;
+        int bIndex = 0;
+        int cIndex = 0;
+
+
+        for (List<Double> pair: keySet) {
+            if (pairCoverageMap.get(pair) == 1) {
+                continue;
+            }
+
+            List<Double> testCase = new ArrayList<>(pair);
+
+            // Fill null case
+            if (testCase.get(0) == null) {
+                testCase.set(0, a[aIndex % a.length]);
+                aIndex++;
+            } else if (testCase.get(1) == null) {
+                testCase.set(1, b[bIndex % b.length]);
+                bIndex++;
+            } else if (testCase.get(2) == null) {
+                testCase.set(2, c[cIndex % c.length]);
+                cIndex++;
+            }
+
+            testCaseInputs.add(testCase);
+
+            Double aValue = testCase.get(0);
+            Double bValue = testCase.get(1);
+            Double cValue = testCase.get(2);
+
+            pairCoverageMap.put(Arrays.asList(aValue, bValue, null), 1);
+            pairCoverageMap.put(Arrays.asList(aValue, null, cValue), 1);
+            pairCoverageMap.put(Arrays.asList(null, bValue, cValue), 1);
+
+
+        }
+
+        return testCaseInputs.stream().map(testCase -> Arguments.of(testCase.toArray()));
+
+
     }
 
     /**
@@ -56,11 +98,10 @@ class QuadraticCombinatorialTest {
         return pairs;
     }
 
-    private static
 
     @ParameterizedTest
     @MethodSource("generatePairwiseInputs")
-    void solveQuadratic() {
-
+    void testSolveQuadratic(double a, double b, double c) {
+        solveQuadratic(a, b, c);
     }
 }
