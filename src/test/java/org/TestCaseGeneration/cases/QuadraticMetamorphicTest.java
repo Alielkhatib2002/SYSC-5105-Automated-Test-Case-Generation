@@ -13,7 +13,7 @@ public class QuadraticMetamorphicTest {
 
     static double[] a = {1, 2, 3};
     static double[] b = {5, 7, 2};
-    static double[] c = {-7, -10, -20};
+    static double[] c = {-7, -10, 20};
 
     /**
      * Generates the test inputs for metamorphic testing.
@@ -76,7 +76,7 @@ public class QuadraticMetamorphicTest {
     }
 
     @ParameterizedTest
-    @MethodSource("generateMetamorphicInputs")
+    @MethodSource("generateComplexRoots")
     void testComplexRoot(double a, double b, double c) {
         assertDoesNotThrow(() -> Quadratic.solveQuadratic(a,b,c));
     }
