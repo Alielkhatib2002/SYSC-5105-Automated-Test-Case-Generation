@@ -3,6 +3,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -14,7 +16,7 @@ public class QuadraticMetamorphicTest {
     static double[] c = {-7, -10, -20};
 
     /**
-     * Generates the test inputs for metamorphic testing
+     * Generates the test inputs for metamorphic testing.
      * @return input stream
      */
     public static Stream<Arguments> generateMetamorphicInputs() {
@@ -23,6 +25,27 @@ public class QuadraticMetamorphicTest {
                 Arguments.of(a[2], b[2], c[2]));
         return input;
     }
+
+    public static Stream<Arguments> generateComplexRoots() {
+
+        List<Arguments> input = new ArrayList<>();
+
+        for (double first: a){
+            for (double second: b){
+                for (double third: c){
+
+                    double discriminant = second * second - (4*first*third);
+
+                    if(discriminant < 0){
+                        input.add(Arguments.of(first, second, third));
+                    }
+
+                }
+            }
+        }
+        return input.stream();
+    }
+
 
     @ParameterizedTest
     @MethodSource("generateMetamorphicInputs")
@@ -52,8 +75,9 @@ public class QuadraticMetamorphicTest {
         assertDoesNotThrow(() -> Quadratic.solveQuadratic(c,b,a));
     }
 
-    //@ParameterizedTest
-    //@MethodSource("generateMetamorphicInputs")
-    //void testComplexRoot(double a, double b, double c) {
-    //}
+    @ParameterizedTest
+    @MethodSource("generateMetamorphicInputs")
+    void testComplexRoot(double a, double b, double c) {
+        assertDoesNotThrow(() -> Quadratic.solveQuadratic(a,b,c));
+    }
 }
