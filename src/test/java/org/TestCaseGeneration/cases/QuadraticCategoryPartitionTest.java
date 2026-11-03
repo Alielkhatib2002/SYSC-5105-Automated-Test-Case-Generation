@@ -1,6 +1,9 @@
 package org.TestCaseGeneration.cases;
 //
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class QuadraticCategoryPartitionTest {
 
     //Enums for blocks. These are reusable for a, b, and c
@@ -10,44 +13,62 @@ public class QuadraticCategoryPartitionTest {
         ZERO,
     }
 
-    // Checking for magnitude, since it is useful to check numbers very close to zero and numbers close to inf and -inf
-    public enum MagnitudeBlock {
-        ZERO,
-        NORMAL,
-        VERY_SMALL,
-        VERY_LARGE //Large magnitude including inf
-    }
-
     public enum NumericBlock {
         FINITE,
-        POST_INF,
-        NEG_INF,
         NAN //I have NAN here since Double.NaN can be input into the quadratic solver
+    }
+
+    public enum Case {
+        ONE_ROOT,
+        TWO_ROOTS,
+        COMPLEX_ROOTS,
+        LINEAR,
     }
 
 
     //TODO should probably change this to a class to represent
     //                       Normal, VERY_SMALL, VERY_LARGE
-    public static double[] a = {2.0, 0.0001, 9999999999.0};
-    public static double[] b = {3.0, 0.0002, 1232133123.0};
-    public static double[] c = {4.0, 0.0001, 5432532453.0};
+    public static double[] a = {-3, 0, 2};
+    public static double[] b = {-6, 0, 8};
+    public static double[] c = {-5, 0, 8};
+
+    private Map<Case, Integer> generateCasesToCover() {
+        Map<Case, Integer> frequencyMap = new HashMap<>();
+        for (Case c : Case.values()) {
+            frequencyMap.put(c, 0);
+        }
+        return frequencyMap;
+    }
+
+    private Case findCase(double a, double b, double c){
+        if (Double.isNaN(a) || Double.isNaN(b) || Double.isNaN(c)) {
+            return null;
+        }
+
+        if (a == 0) {
+            return Case.LINEAR;
+        }
+        double discriminant = (b * b) - (4 * a * c);
+
+        if (discriminant == 0) {
+            return Case.ONE_ROOT;
+        }
+
+        if (discriminant < 0) {
+            return Case.COMPLEX_ROOTS;
+        }
+
+        return Case.TWO_ROOTS;
+    }
 
 
-    double generateActualValue(SignBlock sign, MagnitudeBlock mag, NumericBlock numeric, double[] characteristicArray) {
-        if (!isValidCombination(sign, mag, numeric)) {
+    double generateActualValue(SignBlock sign, NumericBlock numeric, double[] characteristicArray) {
+        if (!isValidCombination(sign, numeric)) {
             throw new IllegalArgumentException("Block combination is invalid");
         }
 
         if (numeric == NumericBlock.NAN) {
             return Double.NaN;
-        }
-
-        if (numeric == NumericBlock.NEG_INF) {
-            return Double.NEGATIVE_INFINITY;
-        }
-
-        if (numeric == NumericBlock.POST_INF) {
-            return Double.POSITIVE_INFINITY;
         }
 
         if (sign == SignBlock.ZERO) {
@@ -56,53 +77,24 @@ public class QuadraticCategoryPartitionTest {
 
         double val = 0;
 
-        if (mag == MagnitudeBlock.NORMAL) {
-            val = characteristicArray[0];
-        } else if (mag == MagnitudeBlock.VERY_SMALL) {
-            val = characteristicArray[1];
-        } else if (mag == MagnitudeBlock.VERY_LARGE) {
-            val = characteristicArray[2];
-        }
 
         if (sign == SignBlock.NEGATIVE) {
-            val = -val;
+            val = characteristicArray[0];
+        } else if (sign == SignBlock.ZERO) {
+            val = characteristicArray[1];
+        } if (sign == SignBlock.POSITIVE) {
+            val = characteristicArray[2];
         }
 
         return val;
 
     }
-    private boolean isValidCombination(SignBlock sign, MagnitudeBlock magnitude, NumericBlock numeric) {
+    private boolean isValidCombination(SignBlock sign, NumericBlock numeric) {
         if (numeric == null) {
             return false;
         }
         if (numeric == NumericBlock.NAN) {
-            if (magnitude != null || sign != null) {
-                return false;
-            }
-        }
-
-        if (numeric == NumericBlock.FINITE) {
-            if (sign == null || magnitude == null) {
-                return false;
-            }
-            if (sign == SignBlock.ZERO && magnitude != MagnitudeBlock.ZERO) {
-                return false;
-            }
-
-            if (magnitude == MagnitudeBlock.ZERO && sign != SignBlock.ZERO) {
-                return false;
-            }
-
-        }
-
-        if (numeric == NumericBlock.POST_INF) {
-            if (sign != SignBlock.POSITIVE || magnitude != MagnitudeBlock.VERY_LARGE) {
-                return false;
-            }
-        }
-
-        if (numeric == NumericBlock.NEG_INF) {
-            if (sign != SignBlock.NEGATIVE || magnitude != MagnitudeBlock.VERY_LARGE) {
+            if (sign != null) {
                 return false;
             }
         }
