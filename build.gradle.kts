@@ -1,5 +1,6 @@
 plugins {
-    id("java")
+    id("java");
+    id 'info.solidsoft.pitest' version '1.19.0'
 }
 
 group = "org.TestCaseGeneration"
