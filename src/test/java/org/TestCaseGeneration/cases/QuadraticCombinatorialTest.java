@@ -1,16 +1,39 @@
 package org.TestCaseGeneration.cases;
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.util.*;
 import java.util.stream.Stream;
 
+
+import static java.lang.IO.print;
 import static org.TestCaseGeneration.cases.Quadratic.solveQuadratic;
 
 class QuadraticCombinatorialTest {
+
+    private static  ByteArrayOutputStream outputStream;
+    private static PrintStream originalOut;
+
+    @BeforeEach
+    public void setUp() {
+        originalOut = System.out;
+        outputStream = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outputStream));
+
+    }
+
+    @AfterEach
+    public void restoreSystemOut() {
+        System.setOut(originalOut);
+    }
+
 
     static double[] a = {-1, 1}; // Blocks: Negative, Positive, Zero [Error]
     static double[] b = {-5, 0, 8}; // Blocks: Negative, Positive, Zero [Error]
@@ -98,10 +121,96 @@ class QuadraticCombinatorialTest {
         return pairs;
     }
 
-
     @ParameterizedTest
     @MethodSource("generatePairwiseInputs")
     void testSolveQuadratic(double a, double b, double c) {
         solveQuadratic(a, b, c);
+        Double[] res = extractOutputInfo();
+        double res1= res[0];
+
+    }
+
+    public static Double[] extractOutputInfo() {
+        String outputString = outputStream.toString().trim();
+        if (outputString.isEmpty()) {
+            return null;
+        }
+        String[] res = outputString.split("\n");
+
+        double r; // Only for 1 root
+        double r1Real = 0;
+        double r2Real = 0;
+        double r1Imagine = 0;
+        double r2Imagine = 0;
+
+        if (res.length == 2) { // 2 roots
+            String[] r1 = res[0].split("=")[1].trim().split(" ");
+            String[] r2 = res[1].split("=")[1].trim().split(" ");
+
+            if (res[0].contains("i")) {
+                if (r1.length == 3) { //This case includes if it is real +- imaginary
+                    r1Real = Double.parseDouble(r1[0]);
+                    r2Real = Double.parseDouble(r2[0]);
+
+
+                    String r1Num = r1[2].replace("i", "");
+                    if (r1Num.isEmpty() || r1Num.equals("+")) {
+                        r1Imagine = 1;
+                    } else if (r1Num.equals("-")) {
+                        r1Imagine = -1;
+                    } else {
+                        r1Imagine = Double.parseDouble(r1Num);
+                    }
+
+                    String r2Num = r2[2].replace("i", "");
+                    if (r2Num.isEmpty() || r2Num.equals("+")) {
+                        r2Imagine = 1;
+                    } else if (r2Num.equals("-")) {
+                        r2Imagine = -1;
+                    } else {
+                        r2Imagine = Double.parseDouble(r2Num);
+                    }
+
+                    int x1ImagineSign = r1[1].equals("-")    ? -1: 1;
+                    int x2ImagineSign = r2[1].equals("-") ? -1: 1;
+
+                    r1Imagine *= x1ImagineSign;
+                    r2Imagine *= x2ImagineSign;
+
+                } else {
+                    String r1Num = r1[0].replace("i", "");
+                    if (r1Num.isEmpty() || r1Num.equals("+")) {
+                        r1Imagine = 1;
+                    } else if (r1Num.equals("-")) {
+                        r1Imagine = -1;
+                    } else {
+                        r1Imagine = Double.parseDouble(r1Num);
+                    }
+
+                    String r2Num = r2[0].replace("i", "");
+                    if (r2Num.isEmpty() || r2Num.equals("+")) {
+                        r2Imagine = 1;
+                    } else if (r2Num.equals("-")) {
+                        r2Imagine = -1;
+                    } else {
+                        r2Imagine = Double.parseDouble(r2Num);
+                    }
+                }
+
+
+
+            } else {
+                r1Real = Double.parseDouble(r1[0]);
+                r2Real = Double.parseDouble(r2[0]);
+            }
+
+        } else {
+            r = Double.parseDouble(res[0].split("=")[1].trim().split(" ")[0]);
+            r1Real = r;
+            r2Real = r;
+        }
+
+
+        return new Double[]{r1Real, r1Imagine, r2Real, r2Imagine};
     }
 }
