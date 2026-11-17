@@ -1,16 +1,36 @@
 package org.TestCaseGeneration.cases;
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.util.*;
 import java.util.stream.Stream;
 
+
+import static java.lang.IO.print;
 import static org.TestCaseGeneration.cases.Quadratic.solveQuadratic;
 
 class QuadraticCombinatorialTest {
+
+    private static final ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+
+    @BeforeEach
+    public void setUp() {
+        System.setOut(new PrintStream(outputStream));
+    }
+
+    @AfterEach
+    public void restoreSystemOut() {
+        System.setOut(originalOut);
+    }
+
 
     static double[] a = {-1, 1}; // Blocks: Negative, Positive, Zero [Error]
     static double[] b = {-5, 0, 8}; // Blocks: Negative, Positive, Zero [Error]
@@ -98,10 +118,31 @@ class QuadraticCombinatorialTest {
         return pairs;
     }
 
-
     @ParameterizedTest
     @MethodSource("generatePairwiseInputs")
     void testSolveQuadratic(double a, double b, double c) {
         solveQuadratic(a, b, c);
+        extractOutputInfo();
+
+    }
+
+    public static String extractOutputInfo() {
+        String[] res = outputStream.toString().split("\n");
+        String[] x1 = res[0].split("=")[1].trim().split(" ");
+        String[] x2 = res[1].split("=")[1].trim().split(" ");
+
+        String x1Real = x1[0];
+        String x2Real = x2[0];
+
+        Double x1Imagine = Double.parseDouble(x1[2].replace("i", ""));
+        Double x2Imagine = Double.parseDouble(x2[2].replace("i", ""));
+
+        int x1ImagineSign = x1[1].equals("-")    ? -1: 1;
+        int x2ImagineSign = x2[1].equals("-") ? -1: 1;
+
+        x1Imagine *= x1ImagineSign;
+        x2Imagine *= x2ImagineSign;
+
+        return "";
     }
 }
