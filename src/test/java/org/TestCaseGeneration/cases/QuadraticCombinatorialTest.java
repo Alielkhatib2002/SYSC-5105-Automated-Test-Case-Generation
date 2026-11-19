@@ -15,8 +15,31 @@ import java.util.stream.Stream;
 
 import static java.lang.IO.print;
 import static org.TestCaseGeneration.cases.Quadratic.solveQuadratic;
+import static org.TestCaseGeneration.cases.QuadraticTestHelper.extractOutputInfo;
+import static org.TestCaseGeneration.cases.QuadraticTestHelper.findRoots;
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.apache.commons.numbers.complex.Complex;
+
 
 class QuadraticCombinatorialTest {
+
+    public enum Sign{
+        POSITIVE,
+        NEGATIVE,
+        ZERO,
+    }
+
+    public enum Numeric {
+        FINITE,
+        NAN //I have NAN here since Double.NaN can be input into the quadratic solver
+    }
+
+    public enum ResultType {
+        ONE_ROOT,
+        TWO_ROOTS,
+        COMPLEX_ROOTS,
+    }
 
     private static  ByteArrayOutputStream outputStream;
     private static PrintStream originalOut;
@@ -35,9 +58,14 @@ class QuadraticCombinatorialTest {
     }
 
 
-    static double[] a = {-1, 1}; // Blocks: Negative, Positive, Zero [Error]
-    static double[] b = {-5, 0, 8}; // Blocks: Negative, Positive, Zero [Error]
-    static double[] c = {-9, 0, 5}; // Blocks: Negative, Positive, Zero [Error]
+    static double[] a = {-1, 0, 1, Double.NaN};
+    static double[] b = {-5, 0, 8, Double.NaN};
+    static double[] c = {-9, 0, 5, Double.NaN};
+
+    public static double[][] inputParameters = {a, b, c};
+
+    //Minimum 2
+    public static int order = 2; //represents whether the generated pairs should be pair-wise or higher order
 
     /**
      * This function should find the pairs, and generate some stream that covers pairwise testing to be used as a
@@ -50,9 +78,7 @@ class QuadraticCombinatorialTest {
         Set<List<Double>> keySet = pairCoverageMap.keySet();
         Set<List<Double>> testCaseInputs = new HashSet<>();
 
-        int aIndex = 0;
-        int bIndex = 0;
-        int cIndex = 0;
+        int[] indexes = new int[inputParameters.length];
 
 
         for (List<Double> pair: keySet) {
@@ -62,28 +88,28 @@ class QuadraticCombinatorialTest {
 
             List<Double> testCase = new ArrayList<>(pair);
 
-            // Fill null case
-            if (testCase.get(0) == null) {
-                testCase.set(0, a[aIndex % a.length]);
-                aIndex++;
-            } else if (testCase.get(1) == null) {
-                testCase.set(1, b[bIndex % b.length]);
-                bIndex++;
-            } else if (testCase.get(2) == null) {
-                testCase.set(2, c[cIndex % c.length]);
-                cIndex++;
-            }
+            for (int i = 0; i < testCase.size(); i++) {
+                if (testCase.get(i) == null) {
+                    double[] param = inputParameters[i];
 
+                    testCase.set(i, param[indexes[i] % param.length]);
+                    indexes[i]++;
+                }
+            }
             testCaseInputs.add(testCase);
 
-            Double aValue = testCase.get(0);
-            Double bValue = testCase.get(1);
-            Double cValue = testCase.get(2);
-
-            pairCoverageMap.put(Arrays.asList(aValue, bValue, null), 1);
-            pairCoverageMap.put(Arrays.asList(aValue, null, cValue), 1);
-            pairCoverageMap.put(Arrays.asList(null, bValue, cValue), 1);
-
+            for (List<Double> pair2: keySet) {
+                boolean match = true;
+                for (int i = 0; i < pair2.size(); i++) {
+                    if (pair2.get(i) != null && !pair2.get(i).equals(testCase.get(i))) {
+                        match = false;
+                        break;
+                    }
+                }
+                if (match) {
+                    pairCoverageMap.put(pair2, 1);
+                }
+            }
 
         }
 
@@ -100,21 +126,36 @@ class QuadraticCombinatorialTest {
 
         HashMap<List<Double>, Integer> pairs = new HashMap<>();
 
-        for (double first: a){
-            for (double second: b){
-                pairs.put(Arrays.asList(first,second, null), 0);
+        List<List<Double>> combos = new ArrayList<>();
+        combos.add(new ArrayList<>());
+
+        for (double[] param: inputParameters) {
+            List<List<Double>> newCombos = new ArrayList<>();
+            for (List<Double> combo: combos) {
+                List<Double> exclude = new ArrayList<>(combo);
+                exclude.add(null);
+                newCombos.add(exclude);
+
+                for (double val: param) {
+                    List<Double> include = new ArrayList<>(combo);
+                    include.add(val);
+                    newCombos.add(include);
+                }
+
             }
+            combos = newCombos;
         }
 
-        for (double first: a){
-            for (double second: c){
-                pairs.put(Arrays.asList(first, null ,second), 0);
+        for (List<Double> combo: combos) {
+            int chosen = 0;
+            for (Double val: combo) {
+                if (val != null) {
+                    chosen++;
+                }
             }
-        }
-
-        for (double first: b){
-            for (double second: c){
-                pairs.put(Arrays.asList(null, first,second), 0);
+            //This extends to other orders for step 3, i.e. order 3
+            if (chosen == order) {
+                pairs.put(combo, 0);
             }
         }
 
@@ -124,93 +165,24 @@ class QuadraticCombinatorialTest {
     @ParameterizedTest
     @MethodSource("generatePairwiseInputs")
     void testSolveQuadratic(double a, double b, double c) {
-        solveQuadratic(a, b, c);
-        Double[] res = extractOutputInfo();
-        double res1= res[0];
+        if (a == 0 ||
+                Double.isNaN(a) ||
+                Double.isNaN(b) ||
+                Double.isNaN(c) ||
+                4 * a * c == 0
 
-    }
-
-    public static Double[] extractOutputInfo() {
-        String outputString = outputStream.toString().trim();
-        if (outputString.isEmpty()) {
-            return null;
-        }
-        String[] res = outputString.split("\n");
-
-        double r; // Only for 1 root
-        double r1Real = 0;
-        double r2Real = 0;
-        double r1Imagine = 0;
-        double r2Imagine = 0;
-
-        if (res.length == 2) { // 2 roots
-            String[] r1 = res[0].split("=")[1].trim().split(" ");
-            String[] r2 = res[1].split("=")[1].trim().split(" ");
-
-            if (res[0].contains("i")) {
-                if (r1.length == 3) { //This case includes if it is real +- imaginary
-                    r1Real = Double.parseDouble(r1[0]);
-                    r2Real = Double.parseDouble(r2[0]);
-
-
-                    String r1Num = r1[2].replace("i", "");
-                    if (r1Num.isEmpty() || r1Num.equals("+")) {
-                        r1Imagine = 1;
-                    } else if (r1Num.equals("-")) {
-                        r1Imagine = -1;
-                    } else {
-                        r1Imagine = Double.parseDouble(r1Num);
-                    }
-
-                    String r2Num = r2[2].replace("i", "");
-                    if (r2Num.isEmpty() || r2Num.equals("+")) {
-                        r2Imagine = 1;
-                    } else if (r2Num.equals("-")) {
-                        r2Imagine = -1;
-                    } else {
-                        r2Imagine = Double.parseDouble(r2Num);
-                    }
-
-                    int x1ImagineSign = r1[1].equals("-")    ? -1: 1;
-                    int x2ImagineSign = r2[1].equals("-") ? -1: 1;
-
-                    r1Imagine *= x1ImagineSign;
-                    r2Imagine *= x2ImagineSign;
-
-                } else {
-                    String r1Num = r1[0].replace("i", "");
-                    if (r1Num.isEmpty() || r1Num.equals("+")) {
-                        r1Imagine = 1;
-                    } else if (r1Num.equals("-")) {
-                        r1Imagine = -1;
-                    } else {
-                        r1Imagine = Double.parseDouble(r1Num);
-                    }
-
-                    String r2Num = r2[0].replace("i", "");
-                    if (r2Num.isEmpty() || r2Num.equals("+")) {
-                        r2Imagine = 1;
-                    } else if (r2Num.equals("-")) {
-                        r2Imagine = -1;
-                    } else {
-                        r2Imagine = Double.parseDouble(r2Num);
-                    }
-                }
-
-
-
-            } else {
-                r1Real = Double.parseDouble(r1[0]);
-                r2Real = Double.parseDouble(r2[0]);
-            }
+        ) {
+            assertThrows(ArithmeticException.class, () -> solveQuadratic(a, b, c));
+            originalOut.println("\nInput: " + a + ", " + b + ", " + c + ", output: Exception thrown");
 
         } else {
-            r = Double.parseDouble(res[0].split("=")[1].trim().split(" ")[0]);
-            r1Real = r;
-            r2Real = r;
+            solveQuadratic(a, b, c);
+            Roots res = extractOutputInfo(outputStream);
+            originalOut.println("\nInput: " + a + ", " + b + ", " + c + ", output: " + res.toString());
+            assertTrue(res.equalsWithTolerance(findRoots(a, b, c)));
         }
 
-
-        return new Double[]{r1Real, r1Imagine, r2Real, r2Imagine};
     }
+
+
 }

@@ -32,6 +32,10 @@ public class QuadraticCategoryPartitionTest {
     public static double[] b = {-6, 0, 8};
     public static double[] c = {-5, 0, 8};
 
+    public static double[][] inputParameters = {a, b, c};
+
+    public static int order = 2; //Determines testing order i.e. pair-wise, third order ...
+
     private Map<Case, Integer> generateCasesToCover() {
         Map<Case, Integer> frequencyMap = new HashMap<>();
         for (Case c : Case.values()) {
