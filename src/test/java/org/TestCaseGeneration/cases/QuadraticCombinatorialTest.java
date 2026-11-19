@@ -78,7 +78,9 @@ class QuadraticCombinatorialTest {
         Set<List<Double>> keySet = pairCoverageMap.keySet();
         Set<List<Double>> testCaseInputs = new HashSet<>();
 
-        int[] indexes = new int[inputParameters.length];
+        int aIndex = 0;
+        int bIndex = 0;
+        int cIndex = 0;
 
 
         for (List<Double> pair: keySet) {
@@ -88,28 +90,28 @@ class QuadraticCombinatorialTest {
 
             List<Double> testCase = new ArrayList<>(pair);
 
-            for (int i = 0; i < testCase.size(); i++) {
-                if (testCase.get(i) == null) {
-                    double[] param = inputParameters[i];
-
-                    testCase.set(i, param[indexes[i] % param.length]);
-                    indexes[i]++;
-                }
+            // Fill null case
+            if (testCase.get(0) == null) {
+                testCase.set(0, a[aIndex % a.length]);
+                aIndex++;
+            } else if (testCase.get(1) == null) {
+                testCase.set(1, b[bIndex % b.length]);
+                bIndex++;
+            } else if (testCase.get(2) == null) {
+                testCase.set(2, c[cIndex % c.length]);
+                cIndex++;
             }
+
             testCaseInputs.add(testCase);
 
-            for (List<Double> pair2: keySet) {
-                boolean match = true;
-                for (int i = 0; i < pair2.size(); i++) {
-                    if (pair2.get(i) != null && !pair2.get(i).equals(testCase.get(i))) {
-                        match = false;
-                        break;
-                    }
-                }
-                if (match) {
-                    pairCoverageMap.put(pair2, 1);
-                }
-            }
+            Double aValue = testCase.get(0);
+            Double bValue = testCase.get(1);
+            Double cValue = testCase.get(2);
+
+            pairCoverageMap.put(Arrays.asList(aValue, bValue, null), 1);
+            pairCoverageMap.put(Arrays.asList(aValue, null, cValue), 1);
+            pairCoverageMap.put(Arrays.asList(null, bValue, cValue), 1);
+
 
         }
 
@@ -126,36 +128,21 @@ class QuadraticCombinatorialTest {
 
         HashMap<List<Double>, Integer> pairs = new HashMap<>();
 
-        List<List<Double>> combos = new ArrayList<>();
-        combos.add(new ArrayList<>());
-
-        for (double[] param: inputParameters) {
-            List<List<Double>> newCombos = new ArrayList<>();
-            for (List<Double> combo: combos) {
-                List<Double> exclude = new ArrayList<>(combo);
-                exclude.add(null);
-                newCombos.add(exclude);
-
-                for (double val: param) {
-                    List<Double> include = new ArrayList<>(combo);
-                    include.add(val);
-                    newCombos.add(include);
-                }
-
+        for (double first: a){
+            for (double second: b){
+                pairs.put(Arrays.asList(first,second, null), 0);
             }
-            combos = newCombos;
         }
 
-        for (List<Double> combo: combos) {
-            int chosen = 0;
-            for (Double val: combo) {
-                if (val != null) {
-                    chosen++;
-                }
+        for (double first: a){
+            for (double second: c){
+                pairs.put(Arrays.asList(first, null ,second), 0);
             }
-            //This extends to other orders for step 3, i.e. order 3
-            if (chosen == order) {
-                pairs.put(combo, 0);
+        }
+
+        for (double first: b){
+            for (double second: c){
+                pairs.put(Arrays.asList(null, first,second), 0);
             }
         }
 
@@ -168,8 +155,7 @@ class QuadraticCombinatorialTest {
         if (a == 0 ||
                 Double.isNaN(a) ||
                 Double.isNaN(b) ||
-                Double.isNaN(c) ||
-                4 * a * c == 0
+                Double.isNaN(c)
 
         ) {
             assertThrows(ArithmeticException.class, () -> solveQuadratic(a, b, c));
