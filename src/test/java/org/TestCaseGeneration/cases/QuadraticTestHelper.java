@@ -6,6 +6,13 @@ import org.apache.commons.numbers.complex.Complex;
 
 public class QuadraticTestHelper {
 
+    public enum ResultType {
+        ONE_ROOT,
+        TWO_ROOTS,
+        COMPLEX_ROOTS,
+    }
+
+
     //We used AI to search for the Complex Library and had some help with writing it to find our own roots
     public static Roots findRoots(double a, double b, double c) {
         double discriminant = b*b - 4 * a * c;
@@ -105,5 +112,29 @@ public class QuadraticTestHelper {
         return new Roots(r1Real, r1Imagine, r2Real, r2Imagine);
     }
 
+    public static ResultType getResultType(double a, double b, double c) {
+        if (a == 0 ||
+                Double.isNaN(a) ||
+                Double.isNaN(b) ||
+                Double.isNaN(c)
+
+        ) {
+            return null;
+        }
+
+        double discriminant = b * b - 4 * a * c;
+
+        if (discriminant == 0) {
+            return ResultType.ONE_ROOT;
+        } else if (discriminant > 0) {
+            return ResultType.TWO_ROOTS;
+        } else {
+            return ResultType.COMPLEX_ROOTS;
+        }
+    }
+
+    public static boolean isValidCombo(double a, double b, double c, ResultType r) {
+        return getResultType(a, b, c) == r;
+    }
 
 }
