@@ -72,23 +72,27 @@ class QuadraticCombinatorialTest {
 
             boolean found = false;
 
-            for (double first: a){
-                for (double second: b){
-                    for (double third: c){
+            for (double first: a) {
+
+                if (pair.getFirst() != null && !pair.getFirst().equals(first)) {
+                    continue;
+                }
+
+                for (double second : b) {
+
+                    if (pair.get(1) != null && !pair.get(1).equals(second)) {
+                        continue;
+                    }
+
+                    for (double third : c) {
+
+                        if (pair.get(2) != null && !pair.get(2).equals(third)) {
+                            continue;
+                        }
+
                         ResultType resultType = getResultType(first, second, third);
 
-                        //BLOCK BELOW - Do the values match a pair?
-
-                        if (pair.getFirst() != null && !pair.getFirst().equals(first)){
-                            continue;
-                        }
-                        if (pair.get(1) != null && !pair.get(1).equals(second)){
-                            continue;
-                        }
-                        if (pair.get(2) != null && !pair.get(2).equals(third)){
-                            continue;
-                        }
-                        if (pair.get(3) != null && !pair.get(3).equals(resultType)){
+                        if (pair.get(3) != null && !pair.get(3).equals(resultType)) {
                             continue;
                         }
 
@@ -101,20 +105,38 @@ class QuadraticCombinatorialTest {
                         found = true;
                         break; //since we found the matching case, break out of ALL loops.
                     }
-                    if (found){
+                    if (found) {
                         break;
                     }
                 }
-                if (found){
+                if (found) {
                     break;
                 }
             }
+
+            if (!found){
+                continue;
+            }
+
+            double firstVar =  (double) testCase.getFirst();
+            double secondVar = (double) testCase.get(1);
+            double thirdVar =  (double) testCase.get(2);
+            ResultType resultVar =  (ResultType) testCase.get(3);
+
+            testCaseInputs.add(Arrays.asList(firstVar, secondVar, thirdVar));
+
+            if (resultVar != null){
+                pairCoverageMap.replace(Arrays.asList(null, null, thirdVar, resultVar), true);
+                pairCoverageMap.replace(Arrays.asList(null, secondVar, null, resultVar), true);
+                pairCoverageMap.replace(Arrays.asList(firstVar, null, null, resultVar), true);
+            }
+
+            pairCoverageMap.replace(Arrays.asList(firstVar, null, thirdVar, null), true);
+            pairCoverageMap.replace(Arrays.asList(null, secondVar, thirdVar, null), true);
+            pairCoverageMap.replace(Arrays.asList(firstVar, secondVar, null, null), true);
         }
 
-
-        return testCaseInputs.stream().map(testCase -> Arguments.of(testCase.toArray()));
-
-
+        return testCaseInputs.stream().map(test -> Arguments.of(test.toArray()));
     }
 
     /**
