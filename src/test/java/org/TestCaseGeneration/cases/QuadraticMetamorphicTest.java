@@ -43,9 +43,17 @@ public class QuadraticMetamorphicTest {
 
     public static Stream<Arguments> generateMetamorphicInputs() {
 
-        Stream<Arguments> input = Stream.of(Arguments.of(a[0], b[0], c[0]), Arguments.of(a[1], b[1], c[1]),
-                Arguments.of(a[2], b[2], c[2]));
-        return input;
+        List<Arguments> input = new ArrayList<>();
+
+        for (double first: a){
+            for (double second: b){
+                for (double third: c){
+                        input.add(Arguments.of(first, second, third));
+                    }
+
+                }
+            }
+        return input.stream();
     }
 
     public static Stream<Arguments> generateComplexRoots() {
@@ -61,7 +69,6 @@ public class QuadraticMetamorphicTest {
                     if(discriminant < 0){
                         input.add(Arguments.of(first, second, third));
                     }
-
                 }
             }
         }
@@ -169,6 +176,42 @@ public class QuadraticMetamorphicTest {
     @ParameterizedTest
     @MethodSource("generateMetamorphicInputs") //TBD
     void testReciprocal(double a, double b, double c) {
+
+        if (b * b - 4 * a * c < 0 || a == 0 || c == 0){
+            return;
+        }
+
+        Roots original = extractRoots(a, b, c);
+        Roots reciprocal = extractRoots(c, b, a); //cy^2 + cy + a since y = 1/x
+
+        double realnum1 = original.getRoot1Real(); //first root real component
+        double imagnum1 = original.getRoot1Imaginary(); //first root imaginary component
+
+        double firstDenominator = realnum1 * realnum1 + imagnum1 * imagnum1; //first root denominator
+
+        double realnum2 = original.getRoot2Real(); //Second root real component
+        double imagnum2 = original.getRoot2Imaginary(); //Second root imaginary component
+
+        double secondDenominator = realnum2 * realnum2 + imagnum2 * imagnum2; //second root denominator
+
+        double reciprocal1Real = realnum1 / firstDenominator;
+        double reciprocal1Imag = -imagnum1 / firstDenominator; //negative because we multiply be the conjugate
+
+        double reciprocal2Real = realnum2 / secondDenominator;
+        double reciprocal2Imag = -imagnum2 / secondDenominator; //negative because we multiply be the conjugate
+
+        //we need to compare the reciprocal using a roots object with respect to the one calculated using solveQuadratic()
+
+        Roots expectedReciprocal = new Roots(reciprocal1Real, reciprocal1Imag, reciprocal2Real, reciprocal2Imag);
+
+        assertTrue(expectedReciprocal.equalsWithTolerance(reciprocal));
+
+        originalOut.println("--------------------------------------------------------------------------------------");
+        originalOut.println("Reciprocal Test");
+        originalOut.println("Inputs are: " + a + ", " + b + ", " + c);
+        originalOut.println("Actual Object: " + reciprocal);
+        originalOut.println("Expected Object: " + expectedReciprocal);
+        originalOut.println("--------------------------------------------------------------------------------------");
     }
 
     @ParameterizedTest

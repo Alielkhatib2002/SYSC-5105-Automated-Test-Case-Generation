@@ -42,7 +42,6 @@ class QuadraticCombinatorialTest {
     static double[] b = {-5, 0, 8, Double.NaN};
     static double[] c = {-9, 0, 5, Double.NaN};
 
-    public static double[][] inputParameters = {a, b, c};
 
     //Minimum 2
     public static int order = 3; //represents whether the generated pairs should be pair-wise or higher order
