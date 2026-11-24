@@ -2,6 +2,7 @@ package org.TestCaseGeneration.cases;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -11,6 +12,8 @@ import java.io.PrintStream;
 import java.util.*;
 import java.util.stream.Stream;
 
+
+import static java.lang.IO.print;
 import static org.TestCaseGeneration.cases.Quadratic.solveQuadratic;
 import static org.TestCaseGeneration.cases.QuadraticTestHelper.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -35,8 +38,6 @@ class QuadraticCombinatorialTest {
     }
 
 
-
-
     static double[] a = {-1, 0, 1, Double.NaN};
     static double[] b = {-5, 0, 8, Double.NaN};
     static double[] c = {-9, 0, 5, Double.NaN};
@@ -58,10 +59,6 @@ class QuadraticCombinatorialTest {
         Set<List<Object>> keySet = pairCoverageMap.keySet();
         Set<List<Double>> testCaseInputs = new HashSet<>();
 
-        int aIndex = 0;
-        int bIndex = 0;
-        int cIndex = 0;
-
 
         for (List<Object> pair: keySet) {
             if (pairCoverageMap.get(pair) == true) {
@@ -70,14 +67,73 @@ class QuadraticCombinatorialTest {
 
             List<Object> testCase = new ArrayList<>(pair);
 
+            boolean found = false;
 
+            for (double first: a) {
 
+                if (pair.getFirst() != null && !pair.getFirst().equals(first)) {
+                    continue;
+                }
+
+                for (double second : b) {
+
+                    if (pair.get(1) != null && !pair.get(1).equals(second)) {
+                        continue;
+                    }
+
+                    for (double third : c) {
+
+                        if (pair.get(2) != null && !pair.get(2).equals(third)) {
+                            continue;
+                        }
+
+                        ResultType resultType = getResultType(first, second, third);
+
+                        if (pair.get(3) != null && !pair.get(3).equals(resultType)) {
+                            continue;
+                        }
+
+                        //if we made it here, we have our complete test case
+                        testCase.set(0, first);
+                        testCase.set(1, second);
+                        testCase.set(2, third);
+                        testCase.set(3, resultType);
+
+                        found = true;
+                        break; //since we found the matching case, break out of ALL loops.
+                    }
+                    if (found) {
+                        break;
+                    }
+                }
+                if (found) {
+                    break;
+                }
+            }
+
+            if (!found){
+                continue;
+            }
+
+            double firstVar =  (double) testCase.getFirst();
+            double secondVar = (double) testCase.get(1);
+            double thirdVar =  (double) testCase.get(2);
+            ResultType resultVar =  (ResultType) testCase.get(3);
+
+            testCaseInputs.add(Arrays.asList(firstVar, secondVar, thirdVar));
+
+            if (resultVar != null){
+                pairCoverageMap.replace(Arrays.asList(null, null, thirdVar, resultVar), true);
+                pairCoverageMap.replace(Arrays.asList(null, secondVar, null, resultVar), true);
+                pairCoverageMap.replace(Arrays.asList(firstVar, null, null, resultVar), true);
+            }
+
+            pairCoverageMap.replace(Arrays.asList(firstVar, null, thirdVar, null), true);
+            pairCoverageMap.replace(Arrays.asList(null, secondVar, thirdVar, null), true);
+            pairCoverageMap.replace(Arrays.asList(firstVar, secondVar, null, null), true);
         }
 
-
-        return testCaseInputs.stream().map(testCase -> Arguments.of(testCase.toArray()));
-
-
+        return testCaseInputs.stream().map(test -> Arguments.of(test.toArray()));
     }
 
     /**
