@@ -13,7 +13,7 @@ import java.util.*;
 import java.util.stream.Stream;
 
 
-import static java.lang.IO.print;
+// import static java.lang.IO.print;
 import static org.TestCaseGeneration.cases.Quadratic.solveQuadratic;
 
 class QuadraticCombinatorialTest {
