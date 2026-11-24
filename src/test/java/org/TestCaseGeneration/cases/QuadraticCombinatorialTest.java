@@ -2,6 +2,7 @@ package org.TestCaseGeneration.cases;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -11,6 +12,8 @@ import java.io.PrintStream;
 import java.util.*;
 import java.util.stream.Stream;
 
+
+import static java.lang.IO.print;
 import static org.TestCaseGeneration.cases.Quadratic.solveQuadratic;
 import static org.TestCaseGeneration.cases.QuadraticTestHelper.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -35,8 +38,6 @@ class QuadraticCombinatorialTest {
     }
 
 
-
-
     static double[] a = {-1, 0, 1, Double.NaN};
     static double[] b = {-5, 0, 8, Double.NaN};
     static double[] c = {-9, 0, 5, Double.NaN};
@@ -57,10 +58,6 @@ class QuadraticCombinatorialTest {
 
         Set<List<Object>> keySet = pairCoverageMap.keySet();
         Set<List<Double>> testCaseInputs = new HashSet<>();
-
-        int aIndex = 0;
-        int bIndex = 0;
-        int cIndex = 0;
 
 
         for (List<Object> pair: keySet) {
