@@ -15,6 +15,9 @@ import java.util.stream.Stream;
 
 // import static java.lang.IO.print;
 import static org.TestCaseGeneration.cases.Quadratic.solveQuadratic;
+import static org.TestCaseGeneration.cases.QuadraticTestHelper.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 
 class QuadraticCombinatorialTest {
 
@@ -35,9 +38,14 @@ class QuadraticCombinatorialTest {
     }
 
 
-    static double[] a = {-1, 1}; // Blocks: Negative, Positive, Zero [Error]
-    static double[] b = {-5, 0, 8}; // Blocks: Negative, Positive, Zero [Error]
-    static double[] c = {-9, 0, 5}; // Blocks: Negative, Positive, Zero [Error]
+    static double[] a = {-1, 0, 1, Double.NaN};
+    static double[] b = {-5, 0, 8, Double.NaN};
+    static double[] c = {-9, 0, 5, Double.NaN};
+
+    public static double[][] inputParameters = {a, b, c};
+
+    //Minimum 2
+    public static int order = 3; //represents whether the generated pairs should be pair-wise or higher order
 
     /**
      * This function should find the pairs, and generate some stream that covers pairwise testing to be used as a
@@ -45,172 +53,148 @@ class QuadraticCombinatorialTest {
      * @return pairwise input stream
      */
     public static Stream<Arguments> generatePairwiseInputs() {
-        Map<List<Double>, Integer> pairCoverageMap = generatePairs();
+        Map<List<Object>, Boolean> pairCoverageMap = generateCombos();
 
-        Set<List<Double>> keySet = pairCoverageMap.keySet();
+
+        Set<List<Object>> keySet = pairCoverageMap.keySet();
         Set<List<Double>> testCaseInputs = new HashSet<>();
 
-        int aIndex = 0;
-        int bIndex = 0;
-        int cIndex = 0;
 
-
-        for (List<Double> pair: keySet) {
-            if (pairCoverageMap.get(pair) == 1) {
+        for (List<Object> pair: keySet) {
+            if (pairCoverageMap.get(pair) == true) {
                 continue;
             }
 
-            List<Double> testCase = new ArrayList<>(pair);
+            List<Object> testCase = new ArrayList<>(pair);
 
-            // Fill null case
-            if (testCase.get(0) == null) {
-                testCase.set(0, a[aIndex % a.length]);
-                aIndex++;
-            } else if (testCase.get(1) == null) {
-                testCase.set(1, b[bIndex % b.length]);
-                bIndex++;
-            } else if (testCase.get(2) == null) {
-                testCase.set(2, c[cIndex % c.length]);
-                cIndex++;
+            boolean found = false;
+
+            for (double first: a) {
+
+                if (pair.getFirst() != null && !pair.getFirst().equals(first)) {
+                    continue;
+                }
+
+                for (double second : b) {
+
+                    if (pair.get(1) != null && !pair.get(1).equals(second)) {
+                        continue;
+                    }
+
+                    for (double third : c) {
+
+                        if (pair.get(2) != null && !pair.get(2).equals(third)) {
+                            continue;
+                        }
+
+                        ResultType resultType = getResultType(first, second, third);
+
+                        if (pair.get(3) != null && !pair.get(3).equals(resultType)) {
+                            continue;
+                        }
+
+                        //if we made it here, we have our complete test case
+                        testCase.set(0, first);
+                        testCase.set(1, second);
+                        testCase.set(2, third);
+                        testCase.set(3, resultType);
+
+                        found = true;
+                        break; //since we found the matching case, break out of ALL loops.
+                    }
+                    if (found) {
+                        break;
+                    }
+                }
+                if (found) {
+                    break;
+                }
             }
 
-            testCaseInputs.add(testCase);
+            if (!found){
+                continue;
+            }
 
-            Double aValue = testCase.get(0);
-            Double bValue = testCase.get(1);
-            Double cValue = testCase.get(2);
+            double firstVar =  (double) testCase.getFirst();
+            double secondVar = (double) testCase.get(1);
+            double thirdVar =  (double) testCase.get(2);
+            ResultType resultVar =  (ResultType) testCase.get(3);
 
-            pairCoverageMap.put(Arrays.asList(aValue, bValue, null), 1);
-            pairCoverageMap.put(Arrays.asList(aValue, null, cValue), 1);
-            pairCoverageMap.put(Arrays.asList(null, bValue, cValue), 1);
+            testCaseInputs.add(Arrays.asList(firstVar, secondVar, thirdVar));
 
+            if (resultVar != null){
+                pairCoverageMap.replace(Arrays.asList(null, null, thirdVar, resultVar), true);
+                pairCoverageMap.replace(Arrays.asList(null, secondVar, null, resultVar), true);
+                pairCoverageMap.replace(Arrays.asList(firstVar, null, null, resultVar), true);
+            }
 
+            pairCoverageMap.replace(Arrays.asList(firstVar, null, thirdVar, null), true);
+            pairCoverageMap.replace(Arrays.asList(null, secondVar, thirdVar, null), true);
+            pairCoverageMap.replace(Arrays.asList(firstVar, secondVar, null, null), true);
         }
 
-        return testCaseInputs.stream().map(testCase -> Arguments.of(testCase.toArray()));
-
-
+        return testCaseInputs.stream().map(test -> Arguments.of(test.toArray()));
     }
 
     /**
      * Generate a set of pairs from the specified characteristics
      * @return set of pairs
      */
-    private static  HashMap<List<Double>, Integer> generatePairs() {
+    private static  HashMap<List<Object>, Boolean> generateCombos() {
+        HashMap<List<Object>, Boolean> pairs = new HashMap<>();
 
-        HashMap<List<Double>, Integer> pairs = new HashMap<>();
+        for (double first : a) {
+            for (double second : b) {
+                for (double third : c) {
 
-        for (double first: a){
-            for (double second: b){
-                pairs.put(Arrays.asList(first,second, null), 0);
+                    ResultType resultType = getResultType(first, second, third);
+                    if (!isValidCombo(first, second, third, resultType)) {
+                        continue;
+                    }
+                    if (order == 2) {
+                        pairs.put(Arrays.asList(first, second, null, null), false);
+                        pairs.put(Arrays.asList(first, null, third, null), false);
+                        pairs.put(Arrays.asList(null, second, third, null), false);
+
+                        if (resultType != null) {
+                            pairs.put(Arrays.asList(first, null, null, resultType), false);
+                            pairs.put(Arrays.asList(null, second, null, resultType), false);
+                            pairs.put(Arrays.asList(null, null, third, resultType), false);
+                        }
+                    } else if (order == 3) {
+
+                        pairs.put(Arrays.asList(first, second, third, null), false);
+
+                        if (resultType != null) {
+                            pairs.put(Arrays.asList(first, second, null, resultType), false);
+                            pairs.put(Arrays.asList(first, null, third, resultType), false);
+                            pairs.put(Arrays.asList(null, second, third, resultType), false);
+                        }
+                    }
+
+                }
             }
         }
-
-        for (double first: a){
-            for (double second: c){
-                pairs.put(Arrays.asList(first, null ,second), 0);
-            }
-        }
-
-        for (double first: b){
-            for (double second: c){
-                pairs.put(Arrays.asList(null, first,second), 0);
-            }
-        }
-
         return pairs;
     }
 
     @ParameterizedTest
     @MethodSource("generatePairwiseInputs")
     void testSolveQuadratic(double a, double b, double c) {
-        solveQuadratic(a, b, c);
-        Double[] res = extractOutputInfo();
-        double res1= res[0];
-
-    }
-
-    public static Double[] extractOutputInfo() {
-        String outputString = outputStream.toString().trim();
-        if (outputString.isEmpty()) {
-            return null;
-        }
-        String[] res = outputString.split("\n");
-
-        double r; // Only for 1 root
-        double r1Real = 0;
-        double r2Real = 0;
-        double r1Imagine = 0;
-        double r2Imagine = 0;
-
-        if (res.length == 2) { // 2 roots
-            String[] r1 = res[0].split("=")[1].trim().split(" ");
-            String[] r2 = res[1].split("=")[1].trim().split(" ");
-
-            if (res[0].contains("i")) {
-                if (r1.length == 3) { //This case includes if it is real +- imaginary
-                    r1Real = Double.parseDouble(r1[0]);
-                    r2Real = Double.parseDouble(r2[0]);
-
-
-                    String r1Num = r1[2].replace("i", "");
-                    if (r1Num.isEmpty() || r1Num.equals("+")) {
-                        r1Imagine = 1;
-                    } else if (r1Num.equals("-")) {
-                        r1Imagine = -1;
-                    } else {
-                        r1Imagine = Double.parseDouble(r1Num);
-                    }
-
-                    String r2Num = r2[2].replace("i", "");
-                    if (r2Num.isEmpty() || r2Num.equals("+")) {
-                        r2Imagine = 1;
-                    } else if (r2Num.equals("-")) {
-                        r2Imagine = -1;
-                    } else {
-                        r2Imagine = Double.parseDouble(r2Num);
-                    }
-
-                    int x1ImagineSign = r1[1].equals("-")    ? -1: 1;
-                    int x2ImagineSign = r2[1].equals("-") ? -1: 1;
-
-                    r1Imagine *= x1ImagineSign;
-                    r2Imagine *= x2ImagineSign;
-
-                } else {
-                    String r1Num = r1[0].replace("i", "");
-                    if (r1Num.isEmpty() || r1Num.equals("+")) {
-                        r1Imagine = 1;
-                    } else if (r1Num.equals("-")) {
-                        r1Imagine = -1;
-                    } else {
-                        r1Imagine = Double.parseDouble(r1Num);
-                    }
-
-                    String r2Num = r2[0].replace("i", "");
-                    if (r2Num.isEmpty() || r2Num.equals("+")) {
-                        r2Imagine = 1;
-                    } else if (r2Num.equals("-")) {
-                        r2Imagine = -1;
-                    } else {
-                        r2Imagine = Double.parseDouble(r2Num);
-                    }
-                }
-
-
-
-            } else {
-                r1Real = Double.parseDouble(r1[0]);
-                r2Real = Double.parseDouble(r2[0]);
-            }
+        if (getResultType(a, b, c) == null) {
+            assertThrows(ArithmeticException.class, () -> solveQuadratic(a, b, c));
+            originalOut.println("\nInput: " + a + ", " + b + ", " + c + ", output: Exception thrown");
 
         } else {
-            r = Double.parseDouble(res[0].split("=")[1].trim().split(" ")[0]);
-            r1Real = r;
-            r2Real = r;
+            solveQuadratic(a, b, c);
+            Roots res = extractOutputInfo(outputStream);
+            originalOut.println("\nInput: " + a + ", " + b + ", " + c + ", output: " + res.toString());
+            assertTrue(res.equalsWithTolerance(findRoots(a, b, c)));
         }
 
-
-        return new Double[]{r1Real, r1Imagine, r2Real, r2Imagine};
     }
+
+
+
+
 }
