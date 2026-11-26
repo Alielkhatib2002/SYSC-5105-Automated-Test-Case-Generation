@@ -13,7 +13,6 @@ import java.util.*;
 import java.util.stream.Stream;
 
 
-import static java.lang.IO.print;
 import static org.TestCaseGeneration.cases.Quadratic.solveQuadratic;
 import static org.TestCaseGeneration.cases.QuadraticTestHelper.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -68,7 +67,7 @@ class QuadraticCombinatorialTest {
 
             boolean found = false;
 
-            for (double first: a) {
+            for (double first : a) {
 
                 if (pair.getFirst() != null && !pair.getFirst().equals(first)) {
                     continue;
@@ -110,26 +109,43 @@ class QuadraticCombinatorialTest {
                 }
             }
 
-            if (!found){
+            if (!found) {
                 continue;
             }
 
-            double firstVar =  (double) testCase.getFirst();
+            double firstVar = (double) testCase.getFirst();
             double secondVar = (double) testCase.get(1);
-            double thirdVar =  (double) testCase.get(2);
-            ResultType resultVar =  (ResultType) testCase.get(3);
+            double thirdVar = (double) testCase.get(2);
+            ResultType resultVar = (ResultType) testCase.get(3);
 
             testCaseInputs.add(Arrays.asList(firstVar, secondVar, thirdVar));
 
-            if (resultVar != null){
-                pairCoverageMap.replace(Arrays.asList(null, null, thirdVar, resultVar), true);
-                pairCoverageMap.replace(Arrays.asList(null, secondVar, null, resultVar), true);
-                pairCoverageMap.replace(Arrays.asList(firstVar, null, null, resultVar), true);
-            }
+            if (order == 2) {
 
-            pairCoverageMap.replace(Arrays.asList(firstVar, null, thirdVar, null), true);
-            pairCoverageMap.replace(Arrays.asList(null, secondVar, thirdVar, null), true);
-            pairCoverageMap.replace(Arrays.asList(firstVar, secondVar, null, null), true);
+                if (resultVar != null) {
+                    pairCoverageMap.replace(Arrays.asList(null, null, thirdVar, resultVar), true);
+                    pairCoverageMap.replace(Arrays.asList(null, secondVar, null, resultVar), true);
+                    pairCoverageMap.replace(Arrays.asList(firstVar, null, null, resultVar), true);
+                }
+
+                pairCoverageMap.replace(Arrays.asList(firstVar, null, thirdVar, null), true);
+                pairCoverageMap.replace(Arrays.asList(null, secondVar, thirdVar, null), true);
+                pairCoverageMap.replace(Arrays.asList(firstVar, secondVar, null, null), true);
+
+            } else if (order == 3) {
+
+                pairCoverageMap.replace(Arrays.asList(firstVar, secondVar, thirdVar, null), true);
+
+                if (resultVar != null) {
+                    pairCoverageMap.replace(Arrays.asList(firstVar, null, thirdVar, resultVar), true);
+                    pairCoverageMap.replace(Arrays.asList(null, secondVar, thirdVar, resultVar), true);
+                    pairCoverageMap.replace(Arrays.asList(firstVar, secondVar, null, resultVar), true);
+                }
+            } else if (order == 4) {
+                if (resultVar != null) {
+                    pairCoverageMap.replace(Arrays.asList(firstVar, secondVar, thirdVar, resultVar), true);
+                }
+            }
         }
 
         return testCaseInputs.stream().map(test -> Arguments.of(test.toArray()));
@@ -168,6 +184,11 @@ class QuadraticCombinatorialTest {
                             pairs.put(Arrays.asList(first, second, null, resultType), false);
                             pairs.put(Arrays.asList(first, null, third, resultType), false);
                             pairs.put(Arrays.asList(null, second, third, resultType), false);
+                        }
+                    }
+                    else if (order == 4) {
+                        if (resultType != null) {
+                            pairs.put(Arrays.asList(first, second, third, resultType), false);
                         }
                     }
 
