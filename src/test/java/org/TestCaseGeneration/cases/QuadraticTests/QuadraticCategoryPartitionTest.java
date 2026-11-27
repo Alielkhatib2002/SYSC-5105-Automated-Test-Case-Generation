@@ -1,5 +1,4 @@
-package org.TestCaseGeneration.cases;
-//
+package org.TestCaseGeneration.cases.QuadraticTests;
 
 import java.util.HashMap;
 import java.util.Map;

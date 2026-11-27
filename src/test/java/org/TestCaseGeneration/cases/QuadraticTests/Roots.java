@@ -1,4 +1,4 @@
-package org.TestCaseGeneration.cases;
+package org.TestCaseGeneration.cases.QuadraticTests;
 
 public class Roots {
     Double root1Real;

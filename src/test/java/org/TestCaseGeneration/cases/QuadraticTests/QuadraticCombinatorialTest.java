@@ -1,4 +1,4 @@
-package org.TestCaseGeneration.cases;
+package org.TestCaseGeneration.cases.QuadraticTests;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -12,7 +12,6 @@ import java.util.*;
 import java.util.stream.Stream;
 
 import static org.TestCaseGeneration.cases.Quadratic.solveQuadratic;
-import static org.TestCaseGeneration.cases.QuadraticTestHelper.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 
@@ -91,8 +90,8 @@ class QuadraticCombinatorialTest {
             for (double second : b) {
                 for (double third : c) {
 
-                    ResultType resultType = getResultType(first, second, third);
-                    if (!isValidCombo(first, second, third, resultType)) {
+                    QuadraticTestHelper.ResultType resultType = QuadraticTestHelper.getResultType(first, second, third);
+                    if (!QuadraticTestHelper.isValidCombo(first, second, third, resultType)) {
                         continue;
                     }
                     if (order == 2) {
@@ -125,15 +124,15 @@ class QuadraticCombinatorialTest {
     @ParameterizedTest
     @MethodSource("generatePairwiseInputs")
     void testSolveQuadratic(double a, double b, double c) {
-        if (getResultType(a, b, c) == null) {
+        if (QuadraticTestHelper.getResultType(a, b, c) == null) {
             assertThrows(ArithmeticException.class, () -> solveQuadratic(a, b, c));
             originalOut.println("\nInput: " + a + ", " + b + ", " + c + ", output: Exception thrown");
 
         } else {
             solveQuadratic(a, b, c);
-            Roots res = extractOutputInfo(outputStream);
+            Roots res = QuadraticTestHelper.extractOutputInfo(outputStream);
             originalOut.println("\nInput: " + a + ", " + b + ", " + c + ", output: " + res.toString());
-            assertTrue(res.equalsWithTolerance(findRoots(a, b, c)));
+            assertTrue(res.equalsWithTolerance(QuadraticTestHelper.findRoots(a, b, c)));
         }
 
     }

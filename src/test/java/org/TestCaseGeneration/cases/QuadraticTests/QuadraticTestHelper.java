@@ -1,4 +1,4 @@
-package org.TestCaseGeneration.cases;
+package org.TestCaseGeneration.cases.QuadraticTests;
 
 import java.io.ByteArrayOutputStream;
 import org.apache.commons.numbers.complex.Complex;
@@ -13,7 +13,8 @@ public class QuadraticTestHelper {
     }
 
 
-    //We used AI to search for the Complex Library and had some help with writing it to find our own roots
+    // AI Declaration: AI was used to discover the Complex numbers and some of its methods. It was only used for this function
+    // We did not copy and paste the methods, but we did use it to help understand some documentation
     public static Roots findRoots(double a, double b, double c) {
         double discriminant = b*b - 4 * a * c;
 
