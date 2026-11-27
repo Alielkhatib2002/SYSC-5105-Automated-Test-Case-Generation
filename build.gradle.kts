@@ -1,5 +1,6 @@
 plugins {
     id("java");
+    id("info.solidsoft.pitest") version "1.19.0"
 
 }
 
@@ -22,4 +23,21 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+
+pitest {
+    junit5PluginVersion.set("1.2.2")
+
+    targetClasses.set(
+        setOf("org.TestCaseGeneration.cases.*")
+    )
+
+    targetTests.set(
+        setOf("org.TestCaseGeneration.cases.QuadraticMetamorphicTest")
+    )
+
+    threads.set(2)
+    outputFormats.set(setOf("HTML", "XML"))
+    timestampedReports.set(false)
 }
