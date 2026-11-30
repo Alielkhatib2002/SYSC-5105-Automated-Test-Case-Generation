@@ -1,10 +1,5 @@
 package org.TestCaseGeneration.cases.DataHelperTests.DateOnlyTests;
 
-import org.TestCaseGeneration.cases.DataHelperTests.TestCaseInfo;
-import org.TestCaseGeneration.cases.DataHelperTests.enums.Date;
-import org.TestCaseGeneration.cases.DataHelperTests.enums.InputType;
-import org.TestCaseGeneration.cases.DataHelperTests.enums.Time;
-import org.TestCaseGeneration.cases.DataHelperTests.enums.Validity;
 import org.TestCaseGeneration.cases.DateHelper.DateFormats;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -14,11 +9,9 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Stream;
 
-import static org.TestCaseGeneration.cases.DataHelperTests.DataHelperUtility.generateTimeStampLong;
 import static org.TestCaseGeneration.cases.DateHelper.getDateOnly;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;

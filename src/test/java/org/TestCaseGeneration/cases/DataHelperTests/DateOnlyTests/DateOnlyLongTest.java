@@ -1,6 +1,6 @@
 package org.TestCaseGeneration.cases.DataHelperTests.DateOnlyTests;
 
-import org.TestCaseGeneration.cases.DataHelperTests.DataHelperUtility;
+import org.TestCaseGeneration.cases.DataHelperTests.DateHelperUtility;
 import org.TestCaseGeneration.cases.DataHelperTests.TestCaseInfo;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.Date;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.InputType;
@@ -35,7 +35,7 @@ public class DateOnlyLongTest {
     }
 
     private static Stream<Arguments> generateTestCaseInputs() {
-        return DataHelperUtility.generateTestCaseInputs(generateCombosForLongDateOnly());
+        return DateHelperUtility.generateTestCaseInputs(generateCombosForLongDateOnly());
     }
 
     @ParameterizedTest

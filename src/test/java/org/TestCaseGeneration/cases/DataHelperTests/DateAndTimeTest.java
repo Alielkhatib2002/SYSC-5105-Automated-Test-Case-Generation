@@ -63,7 +63,7 @@ public class DateAndTimeTest {
     }
 
     private static Stream<Arguments> generateTestCaseInputs() {
-        return DataHelperUtility.generateTestCaseInputs(generateCombos());
+        return DateHelperUtility.generateTestCaseInputs(generateCombos());
     }
 
     @ParameterizedTest
