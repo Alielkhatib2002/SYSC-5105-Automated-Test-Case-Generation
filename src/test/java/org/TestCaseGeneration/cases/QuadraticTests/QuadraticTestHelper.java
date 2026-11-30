@@ -3,7 +3,10 @@ package org.TestCaseGeneration.cases.QuadraticTests;
 import java.io.ByteArrayOutputStream;
 import org.apache.commons.numbers.complex.Complex;
 
-
+/**
+ * @author Ali El-Khatib
+ * @author Hasan Al-Hasoo
+ */
 public class QuadraticTestHelper {
 
     public enum ResultType {

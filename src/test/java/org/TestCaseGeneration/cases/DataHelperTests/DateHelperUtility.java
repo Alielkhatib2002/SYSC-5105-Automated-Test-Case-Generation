@@ -14,6 +14,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
+/**
+ * @author Ali El-Khatib
+ */
 public class DateHelperUtility {
     public static Map.Entry<Long, TestCaseInfo>  generateTimeStampLong(TestCaseInfo testCaseInfo) {
         int daysToAdd =

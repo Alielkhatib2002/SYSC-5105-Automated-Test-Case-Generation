@@ -18,6 +18,9 @@ import static org.TestCaseGeneration.cases.DateHelper.getDateOnly;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * @author Ali El-Khatib
+ */
 public class DateOnlyLongTest {
 
     private static HashMap<TestCaseInfo, Boolean> generateCombosForLongDateOnly() {

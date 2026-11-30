@@ -5,6 +5,9 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 
 // AI Declaration: This is a stub made with the help of gpt to allow us to test DataHelper
+/**
+ * @author Ali El-Khatib
+ */
 public final class DateUtils {
 
     public static boolean isToday(long timestamp) {

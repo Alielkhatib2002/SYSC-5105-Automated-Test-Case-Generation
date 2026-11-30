@@ -16,7 +16,9 @@ import static org.TestCaseGeneration.cases.DateHelper.getDateOnly;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-
+/**
+ * @author Ali El-Khatib
+ */
 public class DateOnlyStringTest {
 
 

@@ -18,7 +18,10 @@ import static org.TestCaseGeneration.cases.Quadratic.solveQuadratic;
 import static org.TestCaseGeneration.cases.QuadraticTests.QuadraticTestHelper.getResultType;
 import static org.junit.jupiter.api.Assertions.*;
 
-
+/**
+ * @author Ali El-Khatib
+ * @author Hasan Al-Hasoo
+ */
 class QuadraticCombinatorialTest {
 
     private static  ByteArrayOutputStream outputStream;

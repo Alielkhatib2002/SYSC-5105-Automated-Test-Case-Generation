@@ -1,5 +1,10 @@
 package org.TestCaseGeneration.cases.QuadraticTests;
 
+/**
+ * @author Ali El-Khatib
+ * @author Hasan Al-Hasoo
+ *
+ */
 public class Roots {
     Double root1Real;
     Double root1Imaginary;

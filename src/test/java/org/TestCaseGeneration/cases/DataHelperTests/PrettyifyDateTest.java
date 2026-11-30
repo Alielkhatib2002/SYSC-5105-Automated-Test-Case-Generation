@@ -17,6 +17,9 @@ import static org.TestCaseGeneration.cases.DateHelper.prettifyDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+/**
+ * @author Ali El-Khatib
+ */
 public class PrettyifyDateTest {
 
 
