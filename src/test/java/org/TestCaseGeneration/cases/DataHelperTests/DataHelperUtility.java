@@ -1,0 +1,109 @@
+package org.TestCaseGeneration.cases.DataHelperTests;
+
+import org.TestCaseGeneration.cases.DataHelperTests.enums.Date;
+import org.TestCaseGeneration.cases.DataHelperTests.enums.InputType;
+import org.TestCaseGeneration.cases.DataHelperTests.enums.Time;
+import org.TestCaseGeneration.cases.DataHelperTests.enums.Validity;
+import org.junit.jupiter.params.provider.Arguments;
+
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
+
+public class DataHelperUtility {
+    public static Map.Entry<Long, TestCaseInfo>  generateTimeStampLong(TestCaseInfo testCaseInfo) {
+        int daysToAdd =
+                switch (testCaseInfo.date()) {
+                    case BEFORE_TODAY -> -1;
+                    case TODAY -> 0;
+                    case AFTER_TODAY -> 1;
+                    case null, default -> 0;
+                };
+
+        int hour = 0;
+        int min = 0;
+        int second = 0;
+
+        switch (testCaseInfo.time()) {
+            case NOON ->  {
+                hour = 12;
+                min = 0;
+                second = 0;
+            }
+            case MIDNIGHT ->  {
+                hour = 0;
+                min = 0;
+                second = 0;
+            }
+            case RIGHT_BEFORE_NOON -> {
+                hour = 11;
+                min = 59;
+                second = 59;
+            }
+            case RIGHT_BEFORE_MIDNIGHT -> {
+                hour = 23;
+                min = 59;
+                second = 59;
+            }
+        };
+
+        return Map.entry(LocalDate.now().plusDays(daysToAdd).atTime(hour, min, second).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(), testCaseInfo);
+    }
+
+    public static Map.Entry<String, TestCaseInfo> generateTimeStampString(TestCaseInfo testCaseInfo) {
+        if (testCaseInfo.validity() == Validity.INVALID) {
+            return Map.entry("abc1234", testCaseInfo);
+        }
+
+        return Map.entry(String.valueOf(generateTimeStampLong(testCaseInfo).getKey()), testCaseInfo);
+    }
+
+    public static Stream<Arguments> generateTestCaseInputs(HashMap<TestCaseInfo, Boolean>  combos) {
+        List<Arguments> args = new ArrayList<>();
+
+        for (TestCaseInfo info: combos.keySet()) {
+            if (combos.get(info)) {
+                continue;
+            }
+
+            // has to check != Invalid because of the case where validity is null.
+            if (info.validity() != Validity.INVALID) {
+                info = new TestCaseInfo(
+                        info.type() == null ? InputType.LONG : info.type(),
+                        Validity.VALID,
+                        info.date() == null ? Date.TODAY : info.date(),
+                        info.time() == null ? Time.MIDNIGHT: info.time()
+                );
+            }
+
+            Map.Entry<?, TestCaseInfo> timeStampInfo;
+            if (info.type() == InputType.STRING) {
+                timeStampInfo = generateTimeStampString(info);
+            } else {
+                timeStampInfo = generateTimeStampLong(info);
+
+            }
+            TestCaseInfo test = timeStampInfo.getValue();
+            List<TestCaseInfo> coveredCombos = combos.keySet().stream().filter(
+                    key -> (
+                            ((key.type() == null) || (key.type() == test.type())) && ((key.validity() == null) || (key.validity() == test.validity())) && ((key.date() == null) || (key.date() == test.date())) && ((key.time() == null) || (key.time() == test.time()))
+
+                    )
+            ).toList();
+
+            for (TestCaseInfo key: coveredCombos) {
+                combos.put(key, true);
+            }
+
+
+            args.add(Arguments.of(timeStampInfo.getKey(), test));
+
+
+        }
+        return args.stream();
+    }
+}

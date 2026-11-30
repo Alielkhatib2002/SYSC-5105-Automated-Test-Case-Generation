@@ -38,9 +38,12 @@ class QuadraticCombinatorialTest {
     }
 
 
+    //These represent inputs for the blocks, each one has: negative, zero, positive, invalid
     static double[] a = {-1, 0, 1, Double.NaN};
     static double[] b = {-5, 0, 8, Double.NaN};
     static double[] c = {-9, 0, 5, Double.NaN};
+
+    //One more block, discriminant will be checked to see behaviour
 
 
     //Minimum 2

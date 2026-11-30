@@ -1,4 +1,4 @@
-package org.TestCaseGeneration.cases.DataHelperTests.CombinatorialTests;
+package org.TestCaseGeneration.cases.DataHelperTests.enums;
 
 public enum Time {
     RIGHT_BEFORE_MIDNIGHT,
