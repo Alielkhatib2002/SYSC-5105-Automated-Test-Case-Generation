@@ -18,6 +18,11 @@ import java.util.stream.Stream;
  * @author Ali El-Khatib
  */
 public class DateHelperUtility {
+    /**
+     * Generates a timestamp based on blocks. Accepts Long
+     * @param testCaseInfo
+     * @return a timestamp
+     */
     public static Map.Entry<Long, TestCaseInfo>  generateTimeStampLong(TestCaseInfo testCaseInfo) {
         int daysToAdd =
                 switch (testCaseInfo.date()) {
@@ -57,6 +62,11 @@ public class DateHelperUtility {
         return Map.entry(LocalDate.now().plusDays(daysToAdd).atTime(hour, min, second).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(), testCaseInfo);
     }
 
+    /**
+     * Generates a timestamp based on blocks. Accepts a string
+     * @param testCaseInfo
+     * @return a timestamp
+     */
     public static Map.Entry<String, TestCaseInfo> generateTimeStampString(TestCaseInfo testCaseInfo) {
         if (testCaseInfo.validity() == Validity.INVALID) {
             return Map.entry("abc1234", testCaseInfo);
@@ -65,6 +75,12 @@ public class DateHelperUtility {
         return Map.entry(String.valueOf(generateTimeStampLong(testCaseInfo).getKey()), testCaseInfo);
     }
 
+    /**
+     * Generates test case inputs from the given combinations. It returns a stream of agurments to be used by a
+     * parameterized test
+     * @param combos
+     * @return a stream of test inputs
+     */
     public static Stream<Arguments> generateTestCaseInputs(HashMap<TestCaseInfo, Boolean>  combos) {
         List<Arguments> args = new ArrayList<>();
 

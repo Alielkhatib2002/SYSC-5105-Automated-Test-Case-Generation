@@ -143,7 +143,7 @@ class QuadraticCombinatorialTest {
 
     /**
      * Generate a set of pairs from the specified characteristics
-     * @return set of pairs
+     * @return map of pairs
      */
     private static  HashMap<List<Object>, Boolean> generateCombos() {
         HashMap<List<Object>, Boolean> pairs = new HashMap<>();
@@ -183,6 +183,12 @@ class QuadraticCombinatorialTest {
         return pairs;
     }
 
+    /**
+     * Uses the stream of inputs in a parametrized test to ensure proper functionality
+     * @param a
+     * @param b
+     * @param c
+     */
     @ParameterizedTest
     @MethodSource("generatePairwiseInputs")
     void testSolveQuadratic(double a, double b, double c) {
