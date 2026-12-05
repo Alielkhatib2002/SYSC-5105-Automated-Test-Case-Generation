@@ -19,6 +19,7 @@ dependencies {
 
     compileOnly("com.google.android:android:4.1.1.4")
     testImplementation("com.google.android:android:4.1.1.4")
+    testImplementation("org.mockito:mockito-core:5.24.0")
 }
 
 tasks.test {

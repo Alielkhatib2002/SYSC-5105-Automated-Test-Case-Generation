@@ -16,6 +16,7 @@ import java.util.stream.Stream;
 import static org.TestCaseGeneration.cases.DateHelper.prettifyDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.TestCaseGeneration.cases.DataHelperTests.enums.Date;
 
 /**
  * @author Ali El-Khatib
@@ -26,7 +27,7 @@ public class PrettyifyDateTest {
     // 2 for pairwise
     public static int order = 3;
 
-    private static boolean isValidCombo(InputType type, Validity valid, org.TestCaseGeneration.cases.DataHelperTests.enums.Date date, Time time) {
+    private static boolean isValidCombo(InputType type, Validity valid, Date date, Time time) {
         if (valid == Validity.INVALID) {
             return type == InputType.STRING && date == null && time == null;
         }
@@ -44,7 +45,7 @@ public class PrettyifyDateTest {
                         combos.put(new TestCaseInfo(type, valid, null, null), false);
                     }
                 } else {
-                    for (org.TestCaseGeneration.cases.DataHelperTests.enums.Date date: org.TestCaseGeneration.cases.DataHelperTests.enums.Date.values()) {
+                    for (Date date: Date.values()) {
                         for (Time time: Time.values()) {
                             if (!isValidCombo(type, valid, date, time)) {
                                 continue;
