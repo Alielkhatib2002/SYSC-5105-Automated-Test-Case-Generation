@@ -2,7 +2,6 @@ package org.TestCaseGeneration.cases.QuadraticTests;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -13,7 +12,6 @@ import java.util.*;
 import java.util.stream.Stream;
 
 
-import static java.lang.IO.print;
 import static org.TestCaseGeneration.cases.Quadratic.solveQuadratic;
 import static org.TestCaseGeneration.cases.QuadraticTests.QuadraticTestHelper.getResultType;
 import static org.junit.jupiter.api.Assertions.*;
@@ -42,31 +40,24 @@ class QuadraticCombinatorialTest {
 
 
     //These represent inputs for the blocks, each one has: negative, zero, positive, invalid
-    static double[] a = {-1, 0, 1, Double.NaN};
+    static double[] a = {-1, 0, 2, Double.NaN};
     static double[] b = {-5, 0, 8, Double.NaN};
-    static double[] c = {-9, 0, 5, Double.NaN};
+    static double[] c = {-9, 0, 14, Double.NaN};
 
     //One more block, discriminant will be checked to see behaviour
 
 
-    //Minimum 2
-    public static int order = 3; //represents whether the generated pairs should be pair-wise or higher order
 
-    /**
-     * This function should find the pairs, and generate some stream that covers pairwise testing to be used as a
-     * method source
-     * @return pairwise input stream
-     */
-    public static Stream<Arguments> generatePairwiseInputs() {
-        Map<List<Object>, Boolean> pairCoverageMap = generateCombos();
+    public static Stream<Arguments> generateInputs(int order) {
+        Map<List<Object>, Boolean> combos = generateCombos(order);
 
 
-        Set<List<Object>> keySet = pairCoverageMap.keySet();
+        Set<List<Object>> keySet = combos.keySet();
         Set<List<Double>> testCaseInputs = new HashSet<>();
 
 
         for (List<Object> pair: keySet) {
-            if (pairCoverageMap.get(pair) == true) {
+            if (combos.get(pair) == true) {
                 continue;
             }
 
@@ -127,26 +118,47 @@ class QuadraticCombinatorialTest {
 
             testCaseInputs.add(Arrays.asList(firstVar, secondVar, thirdVar));
 
-            if (resultVar != null){
-                pairCoverageMap.replace(Arrays.asList(null, null, thirdVar, resultVar), true);
-                pairCoverageMap.replace(Arrays.asList(null, secondVar, null, resultVar), true);
-                pairCoverageMap.replace(Arrays.asList(firstVar, null, null, resultVar), true);
-            }
+            if (order == 2) {
+                combos.replace(Arrays.asList(firstVar, secondVar, null, null), true);
+                combos.replace(Arrays.asList(firstVar, null, thirdVar, null), true);
+                combos.replace(Arrays.asList(null, secondVar, thirdVar, null), true);
 
-            pairCoverageMap.replace(Arrays.asList(firstVar, null, thirdVar, null), true);
-            pairCoverageMap.replace(Arrays.asList(null, secondVar, thirdVar, null), true);
-            pairCoverageMap.replace(Arrays.asList(firstVar, secondVar, null, null), true);
+                if (resultVar != null) {
+                    combos.replace(Arrays.asList(firstVar, null, null, resultVar), true);
+                    combos.replace(Arrays.asList(null, secondVar, null, resultVar), true);
+                    combos.replace(Arrays.asList(null, null, thirdVar, resultVar), true);
+                }
+            } else if (order == 3) {
+
+                combos.replace(Arrays.asList(firstVar, secondVar, thirdVar, null), true);
+
+                if (resultVar != null) {
+                    combos.replace(Arrays.asList(firstVar, secondVar, null, resultVar), true);
+                    combos.replace(Arrays.asList(firstVar, null, thirdVar, resultVar), true);
+                    combos.replace(Arrays.asList(null, secondVar, thirdVar, resultVar), true);
+                }
+            } else if (order == 4) {
+                combos.replace(Arrays.asList(firstVar, secondVar, thirdVar, resultVar), true);
+            }
         }
 
         return testCaseInputs.stream().map(test -> Arguments.of(test.toArray()));
+    }
+    /**
+     * This function should find the pairs, and generate some stream that covers pairwise testing to be used as a
+     * method source
+     * @return pairwise input stream
+     */
+    public static Stream<Arguments> generatePairwiseInputs() {
+        return generateInputs(2);
     }
 
     /**
      * Generate a set of pairs from the specified characteristics
      * @return map of pairs
      */
-    private static  HashMap<List<Object>, Boolean> generateCombos() {
-        HashMap<List<Object>, Boolean> pairs = new HashMap<>();
+    private static  HashMap<List<Object>, Boolean> generateCombos(int order) {
+        HashMap<List<Object>, Boolean> combos = new HashMap<>();
 
         for (double first : a) {
             for (double second : b) {
@@ -157,30 +169,32 @@ class QuadraticCombinatorialTest {
                         continue;
                     }
                     if (order == 2) {
-                        pairs.put(Arrays.asList(first, second, null, null), false);
-                        pairs.put(Arrays.asList(first, null, third, null), false);
-                        pairs.put(Arrays.asList(null, second, third, null), false);
+                        combos.put(Arrays.asList(first, second, null, null), false);
+                        combos.put(Arrays.asList(first, null, third, null), false);
+                        combos.put(Arrays.asList(null, second, third, null), false);
 
                         if (resultType != null) {
-                            pairs.put(Arrays.asList(first, null, null, resultType), false);
-                            pairs.put(Arrays.asList(null, second, null, resultType), false);
-                            pairs.put(Arrays.asList(null, null, third, resultType), false);
+                            combos.put(Arrays.asList(first, null, null, resultType), false);
+                            combos.put(Arrays.asList(null, second, null, resultType), false);
+                            combos.put(Arrays.asList(null, null, third, resultType), false);
                         }
                     } else if (order == 3) {
 
-                        pairs.put(Arrays.asList(first, second, third, null), false);
+                        combos.put(Arrays.asList(first, second, third, null), false);
 
                         if (resultType != null) {
-                            pairs.put(Arrays.asList(first, second, null, resultType), false);
-                            pairs.put(Arrays.asList(first, null, third, resultType), false);
-                            pairs.put(Arrays.asList(null, second, third, resultType), false);
+                            combos.put(Arrays.asList(first, second, null, resultType), false);
+                            combos.put(Arrays.asList(first, null, third, resultType), false);
+                            combos.put(Arrays.asList(null, second, third, resultType), false);
                         }
+                    } else if (order == 4) {
+                        combos.put(Arrays.asList(first, second, third, resultType), false);
                     }
 
                 }
             }
         }
-        return pairs;
+        return combos;
     }
 
     /**

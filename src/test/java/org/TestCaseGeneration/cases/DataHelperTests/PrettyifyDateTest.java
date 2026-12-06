@@ -16,7 +16,6 @@ import java.util.stream.Stream;
 import static org.TestCaseGeneration.cases.DateHelper.prettifyDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import org.TestCaseGeneration.cases.DataHelperTests.enums.Date;
 
 /**
  * @author Ali El-Khatib
@@ -25,7 +24,7 @@ public class PrettyifyDateTest {
 
 
     // 2 for pairwise
-    public static int order = 3;
+    public static int order = 4;
 
     /**
      * Ensure the combination of blocks is valid

@@ -1,6 +1,7 @@
 plugins {
     id("java");
     id("info.solidsoft.pitest") version "1.19.0"
+    jacoco
 
 }
 
@@ -23,18 +24,33 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    finalizedBy(tasks.jacocoTestReport)
 }
 
+
+jacoco {
+    toolVersion = "0.8.15"
+    reportsDirectory = layout.buildDirectory.dir("customJacocoReportDir")
+}
+
+tasks.jacocoTestReport {
+    reports {
+        xml.required = true
+        csv.required = true
+        html.outputLocation = layout.buildDirectory.dir("jacocoHtml")
+    }
+}
 
 pitest {
     junit5PluginVersion.set("1.2.2")
 
     targetClasses.set(
-        setOf("org.TestCaseGeneration.cases.*")
+        setOf("org.TestCaseGeneration.cases.Quadratic")
     )
 
     targetTests.set(
-        setOf("org.TestCaseGeneration.cases.QuadraticMetamorphicTest")
+        setOf("org.TestCaseGeneration.cases.QuadraticTests.QuadraticMetamorphicTest")
+
     )
 
     threads.set(2)

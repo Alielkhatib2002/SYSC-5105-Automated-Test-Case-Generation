@@ -17,7 +17,8 @@ public class QuadraticTestHelper {
 
 
     // AI Declaration: AI was used to discover the Complex numbers and some of its methods. It was only used for this function
-    // We did not copy and paste the methods, but we did use it to help understand some documentation
+    // We did not copy and paste the methods, but we did use it to help understand some documentation as it provided support
+    // for imaginary numbers
 
     /**
      * A quadratic solver which finds the roots
@@ -69,7 +70,7 @@ public class QuadraticTestHelper {
                     r2Real = Double.parseDouble(r2[0]);
 
 
-                    String r1Num = r1[2].replace("i", "");
+                    String r1Num = r1[2].replace("i", "").replace("--", "");
                     if (r1Num.isEmpty() || r1Num.equals("+")) {
                         r1Imagine = 1;
                     } else if (r1Num.equals("-")) {
@@ -78,7 +79,7 @@ public class QuadraticTestHelper {
                         r1Imagine = Double.parseDouble(r1Num);
                     }
 
-                    String r2Num = r2[2].replace("i", "");
+                    String r2Num = r2[2].replace("i", "").replace("--", "");;
                     if (r2Num.isEmpty() || r2Num.equals("+")) {
                         r2Imagine = 1;
                     } else if (r2Num.equals("-")) {
@@ -94,7 +95,7 @@ public class QuadraticTestHelper {
                     r2Imagine *= x2ImagineSign;
 
                 } else {
-                    String r1Num = r1[0].replace("i", "");
+                    String r1Num = r1[0].replace("i", "").replace("--", "");
                     if (r1Num.isEmpty() || r1Num.equals("+")) {
                         r1Imagine = 1;
                     } else if (r1Num.equals("-")) {
@@ -103,7 +104,7 @@ public class QuadraticTestHelper {
                         r1Imagine = Double.parseDouble(r1Num);
                     }
 
-                    String r2Num = r2[0].replace("i", "");
+                    String r2Num = r2[0].replace("i", "").replace("--", "");
                     if (r2Num.isEmpty() || r2Num.equals("+")) {
                         r2Imagine = 1;
                     } else if (r2Num.equals("-")) {
