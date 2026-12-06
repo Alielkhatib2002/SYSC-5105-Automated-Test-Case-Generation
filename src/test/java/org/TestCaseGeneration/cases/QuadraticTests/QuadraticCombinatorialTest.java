@@ -47,13 +47,18 @@ class QuadraticCombinatorialTest {
     //One more block, discriminant will be checked to see behaviour
 
 
-
+    /**
+     * This function should find the combinations, and generate some stream that covers all the combinations in the given order
+     * testing to be used as method source
+     * @param order
+     * @return
+     */
     public static Stream<Arguments> generateInputs(int order) {
         Map<List<Object>, Boolean> combos = generateCombos(order);
 
 
         Set<List<Object>> keySet = combos.keySet();
-        Set<List<Double>> testCaseInputs = new HashSet<>();
+        Set<List<Double>> testCaseInputs = new LinkedHashSet<>();
 
 
         for (List<Object> pair: keySet) {
@@ -157,8 +162,8 @@ class QuadraticCombinatorialTest {
      * Generate a set of pairs from the specified characteristics
      * @return map of pairs
      */
-    private static  HashMap<List<Object>, Boolean> generateCombos(int order) {
-        HashMap<List<Object>, Boolean> combos = new HashMap<>();
+    private static  LinkedHashMap<List<Object>, Boolean> generateCombos(int order) {
+        LinkedHashMap<List<Object>, Boolean> combos = new LinkedHashMap<>();
 
         for (double first : a) {
             for (double second : b) {

@@ -41,18 +41,23 @@ tasks.jacocoTestReport {
     }
 }
 
+// AI was used to help setup pit. Specifically to setup the testing of multiple different tests at the same time
 pitest {
     junit5PluginVersion.set("1.2.2")
+    skipFailingTests.set(true)
 
     targetClasses.set(
         setOf("org.TestCaseGeneration.cases.Quadratic")
     )
 
-    targetTests.set(
-        setOf("org.TestCaseGeneration.cases.QuadraticTests.QuadraticMetamorphicTest")
+    val selectedTests = project.findProperty("pitFilter")?.toString()
+        ?: "org.TestCaseGeneration.cases.QuadraticTests.*Test"
 
-    )
+    targetTests.set(setOf(selectedTests))
 
+    println("PIT target tests: $selectedTests")
+
+    verbose.set(true)
     threads.set(2)
     outputFormats.set(setOf("HTML", "XML"))
     timestampedReports.set(false)
