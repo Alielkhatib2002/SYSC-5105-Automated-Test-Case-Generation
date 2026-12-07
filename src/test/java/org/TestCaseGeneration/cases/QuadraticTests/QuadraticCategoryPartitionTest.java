@@ -1,7 +1,19 @@
 package org.TestCaseGeneration.cases.QuadraticTests;
 
+import org.TestCaseGeneration.cases.Quadratic;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
+
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class QuadraticCategoryPartitionTest {
 
@@ -22,6 +34,10 @@ public class QuadraticCategoryPartitionTest {
         TWO_ROOTS,
         COMPLEX_ROOTS,
         LINEAR,
+    }
+
+    public enum OverflowStatus {
+        NO_OVERFLOW, OVERFLOW
     }
 
 
@@ -104,5 +120,56 @@ public class QuadraticCategoryPartitionTest {
 
         return true;
 
+    }
+
+    /**
+     * Testcase generator for testing the method validateInput(). Produces normal values and overflowing values of
+     * all acceptable value types.
+     * @return testcase stream including the input value and overflow status
+     */
+    static Stream<Arguments> generateValidateInputTestCases() {
+
+        List<Arguments> testCases = new ArrayList<>();
+
+        String[] overflowValues = {"3".repeat(999), "1.0E999", "3".repeat(999) + ".18"};
+        String[] normalValues = {"25", "3.18", "1.0E20"};
+
+        for (OverflowStatus overflowStatus : OverflowStatus.values()) {
+            String[] inputValues;
+            if (overflowStatus == OverflowStatus.NO_OVERFLOW) {
+                inputValues = normalValues;
+            }
+            else {
+                inputValues = overflowValues;
+            }
+
+            for (String inputs : inputValues) {
+                testCases.add(Arguments.of(inputs, overflowStatus));
+            }
+        }
+
+        return testCases.stream();
+    }
+
+
+    /**
+     * @author Hasan Al-Hasoo
+     * validInput() Test
+     * @param input passed input numerical value to the test
+     * @param overflowStatus is there an overflow or not
+     */
+    @ParameterizedTest
+    @MethodSource("generateValidateInputTestCases")
+    void testValidateInputs (String input, OverflowStatus overflowStatus){
+
+        if (overflowStatus == OverflowStatus.OVERFLOW){
+            assertThrows(ArithmeticException.class, () -> Quadratic.validateInput(input));
+        }
+        else{
+            double actualVal = Quadratic.validateInput(input);
+            double expectedVal = Double.parseDouble(input); //converts string to double
+
+            assertEquals(expectedVal, actualVal);
+        }
     }
 }

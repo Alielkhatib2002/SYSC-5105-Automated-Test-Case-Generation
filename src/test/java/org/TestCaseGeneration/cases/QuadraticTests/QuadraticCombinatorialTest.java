@@ -13,7 +13,6 @@ import java.util.*;
 import java.util.stream.Stream;
 
 
-import static java.lang.IO.print;
 import static org.TestCaseGeneration.cases.Quadratic.solveQuadratic;
 import static org.TestCaseGeneration.cases.QuadraticTests.QuadraticTestHelper.getResultType;
 import static org.junit.jupiter.api.Assertions.*;
@@ -53,6 +52,7 @@ class QuadraticCombinatorialTest {
     public static int order = 3; //represents whether the generated pairs should be pair-wise or higher order
 
     /**
+     * @author Hasan Al-Hasoo
      * This function should find the pairs, and generate some stream that covers pairwise testing to be used as a
      * method source
      * @return pairwise input stream
@@ -116,7 +116,7 @@ class QuadraticCombinatorialTest {
                 }
             }
 
-            if (!found){
+            if (!found){ //we use !found so the outer loop doesnt break and we want to continue always if we made it here.
                 continue;
             }
 
@@ -127,12 +127,9 @@ class QuadraticCombinatorialTest {
 
             testCaseInputs.add(Arrays.asList(firstVar, secondVar, thirdVar));
 
-            if (resultVar != null){
-                pairCoverageMap.replace(Arrays.asList(null, null, thirdVar, resultVar), true);
-                pairCoverageMap.replace(Arrays.asList(null, secondVar, null, resultVar), true);
-                pairCoverageMap.replace(Arrays.asList(firstVar, null, null, resultVar), true);
-            }
-
+            pairCoverageMap.replace(Arrays.asList(null, null, thirdVar, resultVar), true);
+            pairCoverageMap.replace(Arrays.asList(null, secondVar, null, resultVar), true);
+            pairCoverageMap.replace(Arrays.asList(firstVar, null, null, resultVar), true);
             pairCoverageMap.replace(Arrays.asList(firstVar, null, thirdVar, null), true);
             pairCoverageMap.replace(Arrays.asList(null, secondVar, thirdVar, null), true);
             pairCoverageMap.replace(Arrays.asList(firstVar, secondVar, null, null), true);
@@ -142,6 +139,7 @@ class QuadraticCombinatorialTest {
     }
 
     /**
+     * @author Ali El-Khatib
      * Generate a set of pairs from the specified characteristics
      * @return set of pairs
      */

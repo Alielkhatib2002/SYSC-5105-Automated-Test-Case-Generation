@@ -13,7 +13,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 import java.text.ParseException;
-import java.text.ParsePosition;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.stream.Stream;
@@ -22,6 +21,14 @@ public class DataHelperCombinatorialTest {
 
     public static int order = 2;
 
+
+    /**
+     * @author Hasan Al-Hasoo
+     * Generator method for that is used to generate inputs passed to the method
+     * generateHoursTestCaseInputs. This method handles 5 orders since there are 5 characteristics.
+     * This method is used to feed combination and category partition tests
+     * @return stream of test inputs
+     */
     static Stream<Arguments> generateHoursBetweenTestInputs(){
 
         HashMap<HoursTestCaseInfo, Boolean> combinations = new HashMap<>();
@@ -71,6 +78,12 @@ public class DataHelperCombinatorialTest {
         return DateHelperUtility.generateHoursTestCaseInputs(combinations);
     }
 
+
+    /**
+     * @author Hasan Al-Hasoo
+     * Generates valid and invalid date strings across all formats.
+     * @return Test case stream containing a date string and its corresponding validity
+     */
     static Stream<Arguments> parseAnyDateCombinations(){
         List<Arguments> testCases = new ArrayList<>();
 
@@ -93,6 +106,11 @@ public class DataHelperCombinatorialTest {
         return testCases.stream();
     }
 
+    /**
+     * @author Hasan Al-Hasoo
+     * Generates test cases for getting tomorrow's date utilizing DateBlock and LeapYearStatus enums.
+     * @return test cases containing today and tomorrow's dates.
+     */
     static Stream<Arguments> generateGetTomorrrowCombinations(){
 
         List<Arguments> testCases = new ArrayList<>();
@@ -148,6 +166,12 @@ public class DataHelperCombinatorialTest {
         return testCases.stream();
     }
 
+    /**
+     * @author Hasan Al-Hasoo
+     * Generates combinations of order 2, 3, and 4 regarding the characteristic blocks: Hour, Minuite,
+     * SecondsBlock and DateBlock.
+     * @return Hashmap containing generated combinations and coverage status which is all initally set to false
+     */
     public static HashMap<GetTimeTestCaseInfo, Boolean> generateTimeCombinations() {
 
         HashMap<GetTimeTestCaseInfo, Boolean> combinations = new HashMap<>();
@@ -179,10 +203,15 @@ public class DataHelperCombinatorialTest {
         return combinations;
     }
 
+    /**
+     * Generates test cases using positive, negative and zero day offsets.
+     * 1 is for boundary, 8 is
+     * @return stream of cases containing days
+     */
     static Stream<Arguments> dateInputGenerator (){
         List<Arguments> testCases = new ArrayList<>();
 
-        int [] blocks = {-366, -30, -8, -1, 0, 1, 8, 30, 366};
+        int [] blocks = {-366, -31, -8, -1, 0, 1, 8, 30, 366};
 
         for (int dayVal: blocks){
             testCases.add(Arguments.of(dayVal));
@@ -191,7 +220,7 @@ public class DataHelperCombinatorialTest {
         return testCases.stream();
     }
 
-    static Stream<Arguments> parseDataGenerator(){
+    static Stream<Arguments> parseDateGenerator(){
         List<Arguments> testCases = new ArrayList<>();
 
         for (DateValidity dateValidity: DateValidity.values()){
@@ -316,4 +345,27 @@ public class DataHelperCombinatorialTest {
 
         assertEquals(expectedVal, actualVal);
     }
+
+    @ParameterizedTest
+    @MethodSource("parseDateGenerator")
+    void testParseDate( String date, DateValidity dateValidity, DateHelper.DateFormats dateFormats) throws ParseException {
+
+        long actualVal = DateHelper.parseDate(date,dateFormats);
+
+        if (dateValidity == DateValidity.VALID){
+            SimpleDateFormat format = new SimpleDateFormat(dateFormats.getDateFormat());
+            try{
+                long expectedVal = format.parse(date).getTime();
+                assertEquals(expectedVal, actualVal);
+            }
+            catch (ParseException e){
+                fail("NOT PARSABLE");
+            }
+        }
+        else{
+            assertEquals(0, actualVal);
+        }
+
+    }
+
 }

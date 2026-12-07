@@ -1,0 +1,63 @@
+package org.TestCaseGeneration.cases.DataHelperTests;
+
+import org.TestCaseGeneration.cases.DateHelper;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.List;
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+public class DateHelperMetamorphicTest {
+
+    static int[] days = {-30, -7, -1, 0, 1, 7, 30};
+
+    /**
+     * @author Hasan Al-Hasoo
+     * Generator used to generate day values for testing reversed dates.
+     * @return stream of testcase inputs containing day values.
+     */
+    static Stream<Arguments> generateValuesForDataReversalRelation(){
+        List<Arguments> testCases = new ArrayList<>();
+
+        for (int d: days){
+            testCases.add(Arguments.of(d));
+        }
+        return testCases.stream();
+    }
+
+    @ParameterizedTest
+    @MethodSource("generateValuesForDataReversalRelation")
+    void testDateReversal(int days){
+        Calendar calendar;
+        calendar = Calendar.getInstance();
+        calendar.clear();
+        calendar.set(2002, Calendar.AUGUST, 21, 10, 30);
+
+        DateHelper.DateFormats targetFormat = DateHelper.DateFormats.D_DDMMYYYYHHMMA;
+
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(targetFormat.getDateFormat());
+
+        String originalDate = simpleDateFormat.format(calendar.getTime());
+
+        calendar.add(Calendar.DAY_OF_MONTH, days);
+
+        String modifiedDate = simpleDateFormat.format(calendar.getTime());
+
+        Long newDateResult = DateHelper.getHoursBetweenTwoDate(modifiedDate, originalDate, targetFormat);
+        Long originalDateResult = DateHelper.getHoursBetweenTwoDate(originalDate, modifiedDate, targetFormat);
+        assertNotNull(originalDateResult);
+        assertEquals(-originalDateResult, newDateResult);
+    }
+
+
+
+
+
+}
