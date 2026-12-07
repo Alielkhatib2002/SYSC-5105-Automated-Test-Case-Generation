@@ -11,48 +11,66 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+import java.text.ParseException;
+import java.text.ParsePosition;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.stream.Stream;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class DataHelperCombinatorialTest {
 
     public static int order = 2;
 
-    public static HashMap<TimeTestCaseInfo, Boolean> generateTimeCombinations() {
+    static Stream<Arguments> generateHoursBetweenTestInputs(){
 
-        HashMap<TimeTestCaseInfo, Boolean> combinations = new HashMap<>();
+        HashMap<HoursTestCaseInfo, Boolean> combinations = new HashMap<>();
 
-        for (Hour hour: Hour.values()){
-            for (Minute minute: Minute.values()){
-                for(SecondsBlock secondsBlock: SecondsBlock.values()){
-                    for (DateBlock dateBlock: DateBlock.values()){
-                        if (order == 2){
-                            combinations.put(new TimeTestCaseInfo(null, null, minute, secondsBlock), false);
-                            combinations.put(new TimeTestCaseInfo(dateBlock, null, minute, null), false);
-                            combinations.put(new TimeTestCaseInfo(null, hour, minute, null), false);
-                            combinations.put(new TimeTestCaseInfo(dateBlock, null, null, secondsBlock), false);
-                            combinations.put(new TimeTestCaseInfo(dateBlock, hour, null, null), false);
-                            combinations.put(new TimeTestCaseInfo(null, hour, null, secondsBlock), false);
-                        } else if (order == 3) {
-                            combinations.put(new TimeTestCaseInfo(dateBlock, hour, null, secondsBlock), false);
-                            combinations.put(new TimeTestCaseInfo(null, hour, minute, secondsBlock), false);
-                            combinations.put(new TimeTestCaseInfo(dateBlock, null, minute, secondsBlock), false);
-                            combinations.put(new TimeTestCaseInfo(dateBlock, hour, minute, null), false);
-                        } else if (order ==4) {
-                            combinations.put(new TimeTestCaseInfo(dateBlock, hour, minute, secondsBlock), false);
+        for (TimeDifference status: TimeDifference.values()) {
+            for (DateHelper.DateFormats dateFormats : DateHelper.DateFormats.values()) {
+                for (HourValidity hourOne : HourValidity.values()) {
+                    for (HourValidity hourTwo : HourValidity.values()) {
+                        for (DayDifference dayDifference : DayDifference.values()) {
+                            if (order == 2) {
+                                combinations.put(new HoursTestCaseInfo(null, null, null, hourTwo, dayDifference), false);
+                                combinations.put(new HoursTestCaseInfo(status, null, null, null, dayDifference), false);
+                                combinations.put(new HoursTestCaseInfo(status, dateFormats, null, null, null), false);
+                                combinations.put(new HoursTestCaseInfo(null, null, hourOne, hourTwo, null), false);
+                                combinations.put(new HoursTestCaseInfo(status, null, hourOne, null, null), false);
+                                combinations.put(new HoursTestCaseInfo(status, null, null, hourTwo, null), false);
+                                combinations.put(new HoursTestCaseInfo(null, dateFormats, null, hourTwo, null), false);
+                                combinations.put(new HoursTestCaseInfo(null, dateFormats, null, null, dayDifference), false);
+                                combinations.put(new HoursTestCaseInfo(null, dateFormats, hourOne, null, null), false);
+                                combinations.put(new HoursTestCaseInfo(null, null, hourOne, null, dayDifference), false);
+                            } else if (order == 3) {
+                                combinations.put(new HoursTestCaseInfo(status, dateFormats, hourOne, null, null), false);
+                                combinations.put(new HoursTestCaseInfo(status, dateFormats, null, null, dayDifference), false);
+                                combinations.put(new HoursTestCaseInfo(status, null, hourOne, null, dayDifference), false);
+                                combinations.put(new HoursTestCaseInfo(status, null, hourOne, hourTwo, null), false);
+                                combinations.put(new HoursTestCaseInfo(null, dateFormats, hourOne, hourTwo, null), false);
+                                combinations.put(new HoursTestCaseInfo(status, dateFormats, null, hourTwo, null), false);
+                                combinations.put(new HoursTestCaseInfo(status, null, null, hourTwo, dayDifference), false);
+                                combinations.put(new HoursTestCaseInfo(null, null, hourOne, hourTwo, dayDifference), false);
+                                combinations.put(new HoursTestCaseInfo(null, dateFormats, null, hourTwo, dayDifference), false);
+                                combinations.put(new HoursTestCaseInfo(null,dateFormats, hourOne, null, dayDifference), false);
+                            } else if (order == 4) {
+                                combinations.put(new HoursTestCaseInfo(null, dateFormats, hourOne, hourTwo, dayDifference), false);
+                                combinations.put(new HoursTestCaseInfo(status, null, hourOne, hourTwo, dayDifference), false);
+                                combinations.put(new HoursTestCaseInfo(status,dateFormats, null, hourTwo, dayDifference), false);
+                                combinations.put(new HoursTestCaseInfo(status, dateFormats, hourOne, null, dayDifference), false);
+                                combinations.put(new HoursTestCaseInfo(status, dateFormats, hourOne, hourTwo, null), false);
+                            } else if (order == 5) {
+                                combinations.put(new HoursTestCaseInfo(status, dateFormats, hourOne, hourTwo, dayDifference), false);
+                            }
                         }
                     }
                 }
             }
         }
 
-        return combinations;
+        return DateHelperUtility.generateHoursTestCaseInputs(combinations);
     }
 
     static Stream<Arguments> parseAnyDateCombinations(){
@@ -132,40 +150,74 @@ public class DataHelperCombinatorialTest {
         return testCases.stream();
     }
 
-    static Stream<Arguments> generateHoursBetweenTestInputs(){
-        HashMap<HoursTestCaseInfo, Boolean> combos = new HashMap<>();
-        List<Arguments> testCases = new ArrayList<>();
+    public static HashMap<GetTimeTestCaseInfo, Boolean> generateTimeCombinations() {
 
-        for (DateHelper.DateFormats formats: DateHelper.DateFormats.values()){
-            for (TimeDifference timeDifference : TimeDifference.values()){
-                for (HourValidity validityOne: HourValidity.values()){
-                    for (HourValidity validityTwo: HourValidity.values()){ //this could be made better yes,
+        HashMap<GetTimeTestCaseInfo, Boolean> combinations = new HashMap<>();
 
+        for (Hour hour: Hour.values()){
+            for (Minute minute: Minute.values()){
+                for(SecondsBlock secondsBlock: SecondsBlock.values()){
+                    for (DateBlock dateBlock: DateBlock.values()){
                         if (order == 2){
-                            combos.put(new HoursTestCaseInfo(timeDifference, formats, null, null), false);
-                            combos.put(new HoursTestCaseInfo(null, null, validityOne, validityTwo), false);
-                            combos.put(new HoursTestCaseInfo(timeDifference, null, null, validityTwo), false);
-                            combos.put(new HoursTestCaseInfo(null, formats, null, validityTwo), false);
-                            combos.put(new HoursTestCaseInfo(null, formats, validityOne, null), false);
-                            combos.put(new HoursTestCaseInfo(timeDifference, null, validityOne, null), false);
-                        }
-
-                        if (order == 3){
-                            combos.put(new HoursTestCaseInfo(timeDifference, formats, validityOne, null), false);
-                            combos.put(new HoursTestCaseInfo(null, formats, validityOne, validityTwo), false);
-                            combos.put(new HoursTestCaseInfo(timeDifference, null, validityOne, validityTwo), false);
-                            combos.put(new HoursTestCaseInfo(timeDifference, formats, null, validityTwo), false);
-                        }
-                        if (order == 4){
-                            combos.put(new HoursTestCaseInfo(timeDifference, formats, validityOne, validityTwo), false);
+                            combinations.put(new GetTimeTestCaseInfo(null, null, minute, secondsBlock), false);
+                            combinations.put(new GetTimeTestCaseInfo(dateBlock, null, minute, null), false);
+                            combinations.put(new GetTimeTestCaseInfo(null, hour, minute, null), false);
+                            combinations.put(new GetTimeTestCaseInfo(dateBlock, null, null, secondsBlock), false);
+                            combinations.put(new GetTimeTestCaseInfo(dateBlock, hour, null, null), false);
+                            combinations.put(new GetTimeTestCaseInfo(null, hour, null, secondsBlock), false);
+                        } else if (order == 3) {
+                            combinations.put(new GetTimeTestCaseInfo(dateBlock, hour, null, secondsBlock), false);
+                            combinations.put(new GetTimeTestCaseInfo(null, hour, minute, secondsBlock), false);
+                            combinations.put(new GetTimeTestCaseInfo(dateBlock, null, minute, secondsBlock), false);
+                            combinations.put(new GetTimeTestCaseInfo(dateBlock, hour, minute, null), false);
+                        } else if (order ==4) {
+                            combinations.put(new GetTimeTestCaseInfo(dateBlock, hour, minute, secondsBlock), false);
                         }
                     }
                 }
             }
         }
-        return DateHelperUtility.generateHoursTestCaseInputs(combos);
+
+        return combinations;
     }
 
+    static Stream<Arguments> dateInputGenerator (){
+        List<Arguments> testCases = new ArrayList<>();
+
+        int [] blocks = {-366, -30, -8, -1, 0, 1, 8, 30, 366};
+
+        for (int dayVal: blocks){
+            testCases.add(Arguments.of(dayVal));
+        }
+
+        return testCases.stream();
+    }
+
+    static Stream<Arguments> parseDataGenerator(){
+        List<Arguments> testCases = new ArrayList<>();
+
+        for (DateValidity dateValidity: DateValidity.values()){
+            for (DateHelper.DateFormats dateFormats: DateHelper.DateFormats.values()){
+                String date;
+                Calendar calendar = Calendar.getInstance();
+                calendar.clear();
+                calendar.set(2002, Calendar.AUGUST, 21, 2, 30);
+
+                SimpleDateFormat format = new SimpleDateFormat(dateFormats.getDateFormat());
+
+
+                if (dateValidity == DateValidity.VALID){
+                    date = format.format(calendar.getTime());
+                }
+                else{
+                    date = "UNPARSABLE";
+                }
+
+                testCases.add(Arguments.of(date, dateValidity,  dateFormats));
+            }
+        }
+        return testCases.stream();
+    }
 
 
     @ParameterizedTest
@@ -239,4 +291,31 @@ public class DataHelperCombinatorialTest {
         }
     }
 
+    @ParameterizedTest
+    @MethodSource("generateHoursBetweenTestInputs")
+    void testGetHoursBetweenTwoDate(String old,String newD, DateHelper.DateFormats dateFormats) {
+        SimpleDateFormat format = new SimpleDateFormat(dateFormats.getDateFormat());
+
+        Long actualTime = DateHelper.getHoursBetweenTwoDate(old, newD, dateFormats);
+
+        try {
+            long expectedTime = (format.parse(old).getTime() - format.parse(newD).getTime()) / (3600000); //# of ms in an hour (1000 x 60 x 60)
+            assertEquals(expectedTime, actualTime);
+        } catch (ParseException e) {
+            assertNull(actualTime);
+        }
+    }
+
+    @ParameterizedTest
+    @MethodSource("dateInputGenerator")
+    void testGetDateFromDays (int dayVal){
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DAY_OF_MONTH, dayVal);
+
+        String expectedVal = new SimpleDateFormat("dd-MMM-yy").format(calendar.getTime());
+
+        String actualVal = DateHelper.getDateFromDays(dayVal);
+
+        assertEquals(expectedVal, actualVal);
+    }
 }

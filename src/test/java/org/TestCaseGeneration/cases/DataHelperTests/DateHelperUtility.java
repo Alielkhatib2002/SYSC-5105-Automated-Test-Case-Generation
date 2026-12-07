@@ -10,6 +10,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.*;
 import java.util.stream.Stream;
+import java.util.Random;
 
 /**
  * @author Ali El-Khatib
@@ -120,6 +121,7 @@ public class DateHelperUtility {
             TimeDifference status = info.status();
             HourValidity validityOne = info.validityOne();
             HourValidity validityTwo = info.validityTwo();
+            DayDifference dayDifference = info.dayDifference();
 
             if (dateFormats == null) {
                 dateFormats = DateHelper.DateFormats.values()[0];
@@ -136,8 +138,11 @@ public class DateHelperUtility {
             if (validityTwo == null) {
                 validityTwo = HourValidity.VALID;
             }
+            if (dayDifference == null){
+                dayDifference = DayDifference.SAME_DAY;
+            }
 
-            HoursTestCaseInfo testCase = new HoursTestCaseInfo(status, dateFormats, validityOne, validityTwo);
+            HoursTestCaseInfo testCase = new HoursTestCaseInfo(status, dateFormats, validityOne, validityTwo, dayDifference);
 
             Calendar calendar = Calendar.getInstance();
             calendar.clear();
@@ -152,6 +157,15 @@ public class DateHelperUtility {
                 }
                 case LESS_THAN -> calendar.add(Calendar.HOUR_OF_DAY, -1);
                 case GREATER_THAN -> calendar.add(Calendar.HOUR_OF_DAY, 1);
+            }
+
+            switch(dayDifference){
+                case SAME_DAY -> {
+                }
+                case DIFFERENT_DAY -> {
+                    int randomNumDaysAdded = new Random().nextInt(365) + 1;
+                    calendar.add(Calendar.DATE, randomNumDaysAdded);
+                }
             }
 
             String newDate = format.format(calendar.getTime());
@@ -178,7 +192,7 @@ public class DateHelperUtility {
 
             List<HoursTestCaseInfo> coveredCombos = combos.keySet().stream().filter(
                     key -> (
-                            ((key.dateFormats() == null) || (key.dateFormats() == testCase.dateFormats())) && ((key.validityOne() == null) || (key.validityOne() == testCase.validityOne())) && ((key.validityTwo() == null) || (key.validityTwo() == testCase.validityTwo())) && ((key.status() == null) || (key.status() == testCase.status()))
+                            ((key.dateFormats() == null) || (key.dateFormats() == testCase.dateFormats())) && ((key.validityOne() == null) || (key.validityOne() == testCase.validityOne())) && ((key.validityTwo() == null) || (key.validityTwo() == testCase.validityTwo())) && ((key.status() == null) || (key.status() == testCase.status()) && ((key.dayDifference() == null) || (testCase.dayDifference() == key.dayDifference())))
                     )
             ).toList();
 
@@ -197,10 +211,10 @@ public class DateHelperUtility {
 
     public static Stream<Arguments> generateCharacteristicCombos(){
 
-        HashMap<TimeTestCaseInfo, Boolean> combinations = DataHelperCombinatorialTest.generateTimeCombinations();
+        HashMap<GetTimeTestCaseInfo, Boolean> combinations = DataHelperCombinatorialTest.generateTimeCombinations();
         List<Arguments> testCases = new ArrayList<>();
 
-        for (TimeTestCaseInfo test: combinations.keySet()){
+        for (GetTimeTestCaseInfo test: combinations.keySet()){
 
             if(combinations.get(test)){ //skip test case
                 continue;
@@ -211,7 +225,7 @@ public class DateHelperUtility {
             DateBlock dateBlock = test.dateBlock() == null ? DateBlock.NORMAL_DAY : test.dateBlock();
             Hour hour = test.hour() == null ? Hour.MIDNIGHT : test.hour();
 
-            for (TimeTestCaseInfo keyVal: combinations.keySet()) { //searches keyspace and marks covered combos
+            for (GetTimeTestCaseInfo keyVal: combinations.keySet()) { //searches keyspace and marks covered combos
                 if ((keyVal.dateBlock() == null || keyVal.dateBlock() == dateBlock)
                         &&
                         (keyVal.hour() == null || keyVal.hour() == hour) && (keyVal.secondsBlock() == null ||
