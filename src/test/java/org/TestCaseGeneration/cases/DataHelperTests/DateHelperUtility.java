@@ -140,10 +140,10 @@ public class DateHelperUtility {
 
     public static Stream<Arguments> generateCharacteristicCombos(){
 
-        HashMap<GetTimeTestCaseInfo, Boolean> combinations = DataHelperCombinatorialTest.generateTimeCombinations();
+        HashMap<TimeTestCaseInfo, Boolean> combinations = DataHelperCombinatorialTest.generateTimeCombinations();
         List<Arguments> testCases = new ArrayList<>();
 
-        for (GetTimeTestCaseInfo test: combinations.keySet()){
+        for (TimeTestCaseInfo test: combinations.keySet()){
 
             if(combinations.get(test)){ //skip test case
                 continue;

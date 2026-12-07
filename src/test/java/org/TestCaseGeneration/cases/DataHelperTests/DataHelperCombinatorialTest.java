@@ -112,9 +112,9 @@ public class DataHelperCombinatorialTest {
      * SecondsBlock and DateBlock.
      * @return Hashmap containing generated combinations and coverage status which is all initally set to false
      */
-    public static HashMap<GetTimeTestCaseInfo, Boolean> generateTimeCombinations() {
+    public static HashMap<TimeTestCaseInfo, Boolean> generateTimeCombinations() {
 
-        HashMap<GetTimeTestCaseInfo, Boolean> combinations = new HashMap<>();
+        HashMap<TimeTestCaseInfo, Boolean> combinations = new HashMap<>();
 
         for (Hour hour: Hour.values()){
             for (Minute minute: Minute.values()){
