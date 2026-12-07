@@ -1,5 +1,3 @@
-//<AI DECLARATION: AI was used to help with reviewing important combinatorial blocks to ensure that nothing was missed?
-
 package org.TestCaseGeneration.cases.DataHelperTests;
 
 import org.TestCaseGeneration.cases.DataHelperTests.enums.*;
