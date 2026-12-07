@@ -1,5 +1,6 @@
+//AI Declaration: AI was used to diagnose various error messages in an old version of combinatorial testing. The entire class and blocks have been re-developed, with several enums and methods re-developed to support Ali's blueprint approach.
+//AI is no longer used, but this declaration was left since some error messages were explained using AI.
 package org.TestCaseGeneration.cases.DataHelperTests;
-
 import org.TestCaseGeneration.cases.DataHelperTests.enums.*;
 import org.TestCaseGeneration.cases.DateHelper;
 import org.junit.jupiter.api.Test;
@@ -20,8 +21,6 @@ import java.util.stream.Stream;
 public class DataHelperCombinatorialTest {
 
     public static int order = 2;
-
-
     /**
      * @author Hasan Al-Hasoo
      * Generator method for that is used to generate inputs passed to the method
