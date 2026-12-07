@@ -17,16 +17,26 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
+ * Tests getDateOnlyString
  * @author Ali El-Khatib
  */
 public class DateOnlyStringTest {
 
 
+    /**
+     * Blocks for the day
+     */
     enum DayType {
         Leap,
         Normal,
         Invalid
     }
+
+    /**
+     * Generates a stream of inputs using the day and date format. this is locked at order 2 so it supports both
+     * combinatorial and category partition
+     * @return a stream of test cases
+     */
     private static Stream<Arguments> generateTestCaseInputs(){
         List<Arguments> args = new ArrayList<>();
 
@@ -71,6 +81,12 @@ public class DateOnlyStringTest {
         return args.stream();
     }
 
+    /**
+     * Uses the stream of inputs to test getDateOnly
+     * @param date the date
+     * @param expected expected val
+     * @param format the date format
+     */
     @ParameterizedTest
     @MethodSource("generateTestCaseInputs")
     void testGetDateOnly(String date, long expected, DateFormats format){

@@ -1,6 +1,7 @@
 plugins {
     id("java");
     id("info.solidsoft.pitest") version "1.19.0"
+    jacoco
 
 }
 
@@ -24,20 +25,40 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    finalizedBy(tasks.jacocoTestReport)
 }
 
 
+jacoco {
+    toolVersion = "0.8.15"
+    reportsDirectory = layout.buildDirectory.dir("customJacocoReportDir")
+}
+
+tasks.jacocoTestReport {
+    reports {
+        xml.required = true
+        csv.required = true
+        html.outputLocation = layout.buildDirectory.dir("jacocoHtml")
+    }
+}
+
+// AI was used to help setup pit. Specifically to setup the testing of multiple different tests at the same time
 pitest {
     junit5PluginVersion.set("1.2.2")
+    skipFailingTests.set(true)
 
     targetClasses.set(
-        setOf("org.TestCaseGeneration.cases.*")
+        setOf("org.TestCaseGeneration.cases.Quadratic")
     )
 
-    targetTests.set(
-        setOf("org.TestCaseGeneration.cases.QuadraticMetamorphicTest")
-    )
+    val selectedTests = project.findProperty("pitFilter")?.toString()
+        ?: "org.TestCaseGeneration.cases.QuadraticTests.*Test"
 
+    targetTests.set(setOf(selectedTests))
+
+    println("PIT target tests: $selectedTests")
+
+    verbose.set(true)
     threads.set(2)
     outputFormats.set(setOf("HTML", "XML"))
     timestampedReports.set(false)

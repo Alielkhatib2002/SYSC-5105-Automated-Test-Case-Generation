@@ -17,10 +17,18 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
+ * Tests getDateAndTime
  * @author Ali El-Khatib
  */
 public class DateAndTimeTest {
 
+    /**
+     * Ensures that the combination of blocks is valid.
+     * @param type
+     * @param validity
+     * @param time
+     * @return true if valid combo
+     */
     private static boolean isValidCombo(InputType type, Validity validity, Time time){
         if (validity == Validity.INVALID) {
             return type == InputType.STRING && time == null;
@@ -31,6 +39,12 @@ public class DateAndTimeTest {
 
     private static int order = 3;
 
+    /**
+     *  Generates combinations that will be used by the test case generator to build test cases. This supports conbinatorial
+     *  and category partition as 3 are the maximum order, and 2 is pairwise. The test combos are mostly making sure
+     *  that the specific behaviour is being covered
+     * @return combos
+     */
     private static HashMap<TestCaseInfo, Boolean> generateCombos() {
         HashMap<TestCaseInfo, Boolean> combos = new HashMap<>();
 
@@ -65,10 +79,20 @@ public class DateAndTimeTest {
         return combos;
     }
 
+    /**
+     * Uses generated combos from generateCombos as an input into the utility function from DateHelperUtility
+     *
+     * @return a stream to be used by the parameterized test
+     */
     private static Stream<Arguments> generateTestCaseInputs() {
         return DateHelperUtility.generateTestCaseInputs(generateCombos());
     }
 
+    /**
+     * Test getDateAndTime using the stream
+     * @param timestamp
+     * @param test
+     */
     @ParameterizedTest
     @MethodSource("generateTestCaseInputs")
     void testGetDateAndTime(Object timestamp, TestCaseInfo test) {

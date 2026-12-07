@@ -11,11 +11,29 @@ import java.time.ZoneId;
 import java.util.*;
 import java.util.stream.Stream;
 import java.util.Random;
+import org.TestCaseGeneration.cases.DataHelperTests.enums.Date;
+import org.TestCaseGeneration.cases.DataHelperTests.enums.InputType;
+import org.TestCaseGeneration.cases.DataHelperTests.enums.Time;
+import org.TestCaseGeneration.cases.DataHelperTests.enums.Validity;
+import org.junit.jupiter.params.provider.Arguments;
+
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
 
 /**
  * @author Ali El-Khatib
  */
 public class DateHelperUtility {
+    /**
+     * Generates a timestamp based on blocks. Accepts Long
+     * @param testCaseInfo
+     * @return a timestamp
+     */
     public static Map.Entry<Long, TestCaseInfo>  generateTimeStampLong(TestCaseInfo testCaseInfo) {
         int daysToAdd =
                 switch (testCaseInfo.date()) {
@@ -55,6 +73,11 @@ public class DateHelperUtility {
         return Map.entry(LocalDate.now().plusDays(daysToAdd).atTime(hour, min, second).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(), testCaseInfo);
     }
 
+    /**
+     * Generates a timestamp based on blocks. Accepts a string
+     * @param testCaseInfo
+     * @return a timestamp
+     */
     public static Map.Entry<String, TestCaseInfo> generateTimeStampString(TestCaseInfo testCaseInfo) {
         if (testCaseInfo.validity() == Validity.INVALID) {
             return Map.entry("abc1234", testCaseInfo);
@@ -63,6 +86,12 @@ public class DateHelperUtility {
         return Map.entry(String.valueOf(generateTimeStampLong(testCaseInfo).getKey()), testCaseInfo);
     }
 
+    /**
+     * Generates test case inputs from the given combinations. It returns a stream of agurments to be used by a
+     * parameterized test
+     * @param combos
+     * @return a stream of test inputs
+     */
     public static Stream<Arguments> generateTestCaseInputs(HashMap<TestCaseInfo, Boolean>  combos) {
         List<Arguments> args = new ArrayList<>();
 
