@@ -13,6 +13,7 @@ import java.util.*;
 import java.util.stream.Stream;
 
 
+import static java.lang.IO.print;
 import static org.TestCaseGeneration.cases.Quadratic.solveQuadratic;
 import static org.TestCaseGeneration.cases.QuadraticTests.QuadraticTestHelper.getResultType;
 import static org.junit.jupiter.api.Assertions.*;

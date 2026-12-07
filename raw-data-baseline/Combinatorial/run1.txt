@@ -1,1 +1,0 @@
-<testsuite name="org.TestCaseGeneration.cases.QuadraticTests.QuadraticCombinatorialTest" tests="39" skipped="0" failures="5" errors="0" timestamp="2026-12-06T02:27:12.870Z" hostname="DESKTOP-AG79I8E" time="0.27">
