@@ -97,7 +97,7 @@ public class PrettyifyDateTest {
      *
      * @return a stream to be used by the parameterized test
      */
-    private static Stream<Arguments> generateTestCaseInputs() {
+    public static Stream<Arguments> generateTestCaseInputs() {
         return DateHelperUtility.generateTestCaseInputs(generateCombos());
     }
 
