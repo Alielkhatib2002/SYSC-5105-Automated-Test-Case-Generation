@@ -1,4 +1,4 @@
-package org.TestCaseGeneration.cases.DataHelperTests;
+package org.TestCaseGeneration.cases.DataHelperTests.records;
 
 import org.TestCaseGeneration.cases.DataHelperTests.enums.Date;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.InputType;

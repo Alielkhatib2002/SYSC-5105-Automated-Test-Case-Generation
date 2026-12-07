@@ -5,6 +5,7 @@ import org.TestCaseGeneration.cases.DataHelperTests.enums.Date;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.InputType;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.Time;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.Validity;
+import org.TestCaseGeneration.cases.DataHelperTests.records.TestCaseInfo;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;

@@ -11,6 +11,8 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.stream.Stream;
 
+import static org.TestCaseGeneration.cases.DateHelper.getDesiredFormat;
+import static org.TestCaseGeneration.cases.DateHelper.parseDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -54,6 +56,26 @@ public class DateHelperMetamorphicTest {
         Long originalDateResult = DateHelper.getHoursBetweenTwoDate(originalDate, modifiedDate, targetFormat);
         assertNotNull(originalDateResult);
         assertEquals(-originalDateResult, newDateResult);
+    }
+
+    private static Stream<Arguments> generateParseAfterDesiredFormatArgs(){
+        long timestamp = 1796601808; //Got this from timestamp generator online called bairesdev
+
+        List<Arguments> args = new ArrayList<>();
+        for (DateHelper.DateFormats format: DateHelper.DateFormats.values()) {
+            args.add(Arguments.of(format, timestamp));
+
+        }
+        return args.stream();
+    }
+
+    @ParameterizedTest
+    @MethodSource("generateParseAfterDesiredFormatArgs")
+    void testParseAfterGetDesiredFormat(DateHelper.DateFormats format, long timestamp){
+        String date = getDesiredFormat(format, timestamp);
+        long timestampFromFormat = parseDate(date, format);
+        String newDate = getDesiredFormat(format, timestampFromFormat);
+        assertEquals(newDate, date);
     }
 
 

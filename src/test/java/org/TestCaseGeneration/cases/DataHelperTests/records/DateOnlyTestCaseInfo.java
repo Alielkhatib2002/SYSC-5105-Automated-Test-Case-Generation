@@ -1,4 +1,4 @@
-package org.TestCaseGeneration.cases.DataHelperTests.DateOnlyTests;
+package org.TestCaseGeneration.cases.DataHelperTests.records;
 
 import org.TestCaseGeneration.cases.DateHelper;
 /**

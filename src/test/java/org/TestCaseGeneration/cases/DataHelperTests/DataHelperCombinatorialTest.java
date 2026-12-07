@@ -2,6 +2,7 @@
 //AI is no longer used, but this declaration was left since some error messages were explained using AI.
 package org.TestCaseGeneration.cases.DataHelperTests;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.*;
+import org.TestCaseGeneration.cases.DataHelperTests.records.TimeTestCaseInfo;
 import org.TestCaseGeneration.cases.DateHelper;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
