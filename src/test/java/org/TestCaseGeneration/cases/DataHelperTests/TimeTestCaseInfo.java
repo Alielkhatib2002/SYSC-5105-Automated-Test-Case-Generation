@@ -6,6 +6,5 @@ public record TimeTestCaseInfo(
         DateBlock dateBlock,
         Hour hour,
         Minute minute,
-        SecondsBlock secondsBlock,
-        DayDifference dayDifference
+        SecondsBlock secondsBlock
 ) {}

@@ -1,0 +1,1 @@
+<testsuite name="org.TestCaseGeneration.cases.QuadraticTests.QuadraticCategoryPartitionTest" tests="64" skipped="0" failures="6" errors="0" timestamp="2026-12-06T02:27:48.765Z" hostname="DESKTOP-AG79I8E" time="0.306">
