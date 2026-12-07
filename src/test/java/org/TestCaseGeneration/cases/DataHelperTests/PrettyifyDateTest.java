@@ -16,7 +16,6 @@ import java.util.stream.Stream;
 import static org.TestCaseGeneration.cases.DateHelper.prettifyDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import org.TestCaseGeneration.cases.DataHelperTests.enums.Date;
 
 /**
  * @author Ali El-Khatib
@@ -25,8 +24,16 @@ public class PrettyifyDateTest {
 
 
     // 2 for pairwise
-    public static int order = 3;
+    public static int order = 4;
 
+    /**
+     * Ensure the combination of blocks is valid
+     * @param type
+     * @param valid
+     * @param date
+     * @param time
+     * @return true if valid combo
+     */
     private static boolean isValidCombo(InputType type, Validity valid, Date date, Time time) {
         if (valid == Validity.INVALID) {
             return type == InputType.STRING && date == null && time == null;
@@ -35,6 +42,13 @@ public class PrettyifyDateTest {
         return date != null && time != null;
     }
 
+
+    /**
+     *  Generates combinations that will be used by the test case generator to build test cases. This supports conbinatorial
+     *  and category partition as 4 are the maximum order, and 2 is pairwise. The test combos are mostly making sure
+     *  that the specific behaviour is being covered
+     * @return combos
+     */
     private static HashMap<TestCaseInfo, Boolean> generateCombos() {
         HashMap<TestCaseInfo, Boolean> combos = new HashMap<>();
 
@@ -78,10 +92,20 @@ public class PrettyifyDateTest {
         return combos;
     }
 
-    private static Stream<Arguments> generateTestCaseInputs() {
+    /**
+     * Uses generated combos from generateCombos as an input into the utility function from DateHelperUtility
+     *
+     * @return a stream to be used by the parameterized test
+     */
+    public static Stream<Arguments> generateTestCaseInputs() {
         return DateHelperUtility.generateTestCaseInputs(generateCombos());
     }
 
+    /**
+     * Use the stream of inputs to test the dates
+     * @param timestamp
+     * @param test
+     */
     @ParameterizedTest
     @MethodSource("generateTestCaseInputs")
     void testPrettifyDate(Object timestamp, TestCaseInfo test) {

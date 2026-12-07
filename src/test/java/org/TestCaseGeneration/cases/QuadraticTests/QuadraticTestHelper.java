@@ -17,7 +17,16 @@ public class QuadraticTestHelper {
 
 
     // AI Declaration: AI was used to discover the Complex numbers and some of its methods. It was only used for this function
-    // We did not copy and paste the methods, but we did use it to help understand some documentation
+    // We did not copy and paste the methods, but we did use it to help understand some documentation as it provided support
+    // for imaginary numbers
+
+    /**
+     * A quadratic solver which finds the roots
+     * @param a
+     * @param b
+     * @param c
+     * @return the roots from the quadratic function
+     */
     public static Roots findRoots(double a, double b, double c) {
         double discriminant = b*b - 4 * a * c;
 
@@ -32,6 +41,12 @@ public class QuadraticTestHelper {
         return new Roots(root1.getReal(), root1.getImaginary(), root2.getReal(), root2.getImaginary());
 
     }
+
+    /**
+     * Extracts the root values from the output of quadratic  solver. It trims everything other than the values
+     * @param outputStream the output from calling the quadratic solver
+     * @return the root values
+     */
     public static Roots extractOutputInfo(ByteArrayOutputStream outputStream) {
         String outputString = outputStream.toString().trim();
         if (outputString.isEmpty()) {
@@ -55,7 +70,7 @@ public class QuadraticTestHelper {
                     r2Real = Double.parseDouble(r2[0]);
 
 
-                    String r1Num = r1[2].replace("i", "");
+                    String r1Num = r1[2].replace("i", "").replace("--", "");
                     if (r1Num.isEmpty() || r1Num.equals("+")) {
                         r1Imagine = 1;
                     } else if (r1Num.equals("-")) {
@@ -64,7 +79,7 @@ public class QuadraticTestHelper {
                         r1Imagine = Double.parseDouble(r1Num);
                     }
 
-                    String r2Num = r2[2].replace("i", "");
+                    String r2Num = r2[2].replace("i", "").replace("--", "");;
                     if (r2Num.isEmpty() || r2Num.equals("+")) {
                         r2Imagine = 1;
                     } else if (r2Num.equals("-")) {
@@ -80,7 +95,7 @@ public class QuadraticTestHelper {
                     r2Imagine *= x2ImagineSign;
 
                 } else {
-                    String r1Num = r1[0].replace("i", "");
+                    String r1Num = r1[0].replace("i", "").replace("--", "");
                     if (r1Num.isEmpty() || r1Num.equals("+")) {
                         r1Imagine = 1;
                     } else if (r1Num.equals("-")) {
@@ -89,7 +104,7 @@ public class QuadraticTestHelper {
                         r1Imagine = Double.parseDouble(r1Num);
                     }
 
-                    String r2Num = r2[0].replace("i", "");
+                    String r2Num = r2[0].replace("i", "").replace("--", "");
                     if (r2Num.isEmpty() || r2Num.equals("+")) {
                         r2Imagine = 1;
                     } else if (r2Num.equals("-")) {
@@ -116,6 +131,13 @@ public class QuadraticTestHelper {
         return new Roots(r1Real, r1Imagine, r2Real, r2Imagine);
     }
 
+    /**
+     * Gets the possible result type given the values of a, b, and c
+     * @param a
+     * @param b
+     * @param c
+     * @return result type from inputs
+     */
     public static ResultType getResultType(double a, double b, double c) {
         if (a == 0 ||
                 Double.isNaN(a) ||
@@ -137,6 +159,14 @@ public class QuadraticTestHelper {
         }
     }
 
+    /**
+     * Ensures that the block combinations are valid
+     * @param a
+     * @param b
+     * @param c
+     * @param r
+     * @return ture if the block combinations are valid
+     */
     public static boolean isValidCombo(double a, double b, double c, ResultType r) {
         return getResultType(a, b, c) == r;
     }

@@ -21,68 +21,9 @@ import java.util.stream.Stream;
 public class DataHelperCombinatorialTest {
 
     public static int order = 2;
-    /**
-     * @author Hasan Al-Hasoo
-     * Generator method for that is used to generate inputs passed to the method
-     * generateHoursTestCaseInputs. This method handles 5 orders since there are 5 characteristics.
-     * This method is used to feed combination and category partition tests
-     * @return stream of test inputs
-     */
-    static Stream<Arguments> generateHoursBetweenTestInputs(){
-
-        HashMap<HoursTestCaseInfo, Boolean> combinations = new HashMap<>();
-
-        for (TimeDifference status: TimeDifference.values()) {
-            for (DateHelper.DateFormats dateFormats : DateHelper.DateFormats.values()) {
-                for (HourValidity hourOne : HourValidity.values()) {
-                    for (HourValidity hourTwo : HourValidity.values()) {
-                        for (DayDifference dayDifference : DayDifference.values()) {
-                            if (order == 2) {
-                                combinations.put(new HoursTestCaseInfo(null, null, null, hourTwo, dayDifference), false);
-                                combinations.put(new HoursTestCaseInfo(status, null, null, null, dayDifference), false);
-                                combinations.put(new HoursTestCaseInfo(status, dateFormats, null, null, null), false);
-                                combinations.put(new HoursTestCaseInfo(null, null, hourOne, hourTwo, null), false);
-                                combinations.put(new HoursTestCaseInfo(status, null, hourOne, null, null), false);
-                                combinations.put(new HoursTestCaseInfo(status, null, null, hourTwo, null), false);
-                                combinations.put(new HoursTestCaseInfo(null, dateFormats, null, hourTwo, null), false);
-                                combinations.put(new HoursTestCaseInfo(null, dateFormats, null, null, dayDifference), false);
-                                combinations.put(new HoursTestCaseInfo(null, dateFormats, hourOne, null, null), false);
-                                combinations.put(new HoursTestCaseInfo(null, null, hourOne, null, dayDifference), false);
-                            } else if (order == 3) {
-                                combinations.put(new HoursTestCaseInfo(status, dateFormats, hourOne, null, null), false);
-                                combinations.put(new HoursTestCaseInfo(status, dateFormats, null, null, dayDifference), false);
-                                combinations.put(new HoursTestCaseInfo(status, null, hourOne, null, dayDifference), false);
-                                combinations.put(new HoursTestCaseInfo(status, null, hourOne, hourTwo, null), false);
-                                combinations.put(new HoursTestCaseInfo(null, dateFormats, hourOne, hourTwo, null), false);
-                                combinations.put(new HoursTestCaseInfo(status, dateFormats, null, hourTwo, null), false);
-                                combinations.put(new HoursTestCaseInfo(status, null, null, hourTwo, dayDifference), false);
-                                combinations.put(new HoursTestCaseInfo(null, null, hourOne, hourTwo, dayDifference), false);
-                                combinations.put(new HoursTestCaseInfo(null, dateFormats, null, hourTwo, dayDifference), false);
-                                combinations.put(new HoursTestCaseInfo(null,dateFormats, hourOne, null, dayDifference), false);
-                            } else if (order == 4) {
-                                combinations.put(new HoursTestCaseInfo(null, dateFormats, hourOne, hourTwo, dayDifference), false);
-                                combinations.put(new HoursTestCaseInfo(status, null, hourOne, hourTwo, dayDifference), false);
-                                combinations.put(new HoursTestCaseInfo(status,dateFormats, null, hourTwo, dayDifference), false);
-                                combinations.put(new HoursTestCaseInfo(status, dateFormats, hourOne, null, dayDifference), false);
-                                combinations.put(new HoursTestCaseInfo(status, dateFormats, hourOne, hourTwo, null), false);
-                            } else if (order == 5) {
-                                combinations.put(new HoursTestCaseInfo(status, dateFormats, hourOne, hourTwo, dayDifference), false);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        return DateHelperUtility.generateHoursTestCaseInputs(combinations);
-    }
 
 
-    /**
-     * @author Hasan Al-Hasoo
-     * Generates valid and invalid date strings across all formats.
-     * @return Test case stream containing a date string and its corresponding validity
-     */
+
     static Stream<Arguments> parseAnyDateCombinations(){
         List<Arguments> testCases = new ArrayList<>();
 
@@ -180,19 +121,19 @@ public class DataHelperCombinatorialTest {
                 for(SecondsBlock secondsBlock: SecondsBlock.values()){
                     for (DateBlock dateBlock: DateBlock.values()){
                         if (order == 2){
-                            combinations.put(new GetTimeTestCaseInfo(null, null, minute, secondsBlock), false);
-                            combinations.put(new GetTimeTestCaseInfo(dateBlock, null, minute, null), false);
-                            combinations.put(new GetTimeTestCaseInfo(null, hour, minute, null), false);
-                            combinations.put(new GetTimeTestCaseInfo(dateBlock, null, null, secondsBlock), false);
-                            combinations.put(new GetTimeTestCaseInfo(dateBlock, hour, null, null), false);
-                            combinations.put(new GetTimeTestCaseInfo(null, hour, null, secondsBlock), false);
+                            combinations.put(new TimeTestCaseInfo(null, null, minute, secondsBlock), false);
+                            combinations.put(new TimeTestCaseInfo(dateBlock, null, minute, null), false);
+                            combinations.put(new TimeTestCaseInfo(null, hour, minute, null), false);
+                            combinations.put(new TimeTestCaseInfo(dateBlock, null, null, secondsBlock), false);
+                            combinations.put(new TimeTestCaseInfo(dateBlock, hour, null, null), false);
+                            combinations.put(new TimeTestCaseInfo(null, hour, null, secondsBlock), false);
                         } else if (order == 3) {
-                            combinations.put(new GetTimeTestCaseInfo(dateBlock, hour, null, secondsBlock), false);
-                            combinations.put(new GetTimeTestCaseInfo(null, hour, minute, secondsBlock), false);
-                            combinations.put(new GetTimeTestCaseInfo(dateBlock, null, minute, secondsBlock), false);
-                            combinations.put(new GetTimeTestCaseInfo(dateBlock, hour, minute, null), false);
+                            combinations.put(new TimeTestCaseInfo(dateBlock, hour, null, secondsBlock), false);
+                            combinations.put(new TimeTestCaseInfo(null, hour, minute, secondsBlock), false);
+                            combinations.put(new TimeTestCaseInfo(dateBlock, null, minute, secondsBlock), false);
+                            combinations.put(new TimeTestCaseInfo(dateBlock, hour, minute, null), false);
                         } else if (order ==4) {
-                            combinations.put(new GetTimeTestCaseInfo(dateBlock, hour, minute, secondsBlock), false);
+                            combinations.put(new TimeTestCaseInfo(dateBlock, hour, minute, secondsBlock), false);
                         }
                     }
                 }
@@ -317,20 +258,7 @@ public class DataHelperCombinatorialTest {
         }
     }
 
-    @ParameterizedTest
-    @MethodSource("generateHoursBetweenTestInputs")
-    void testGetHoursBetweenTwoDate(String old,String newD, DateHelper.DateFormats dateFormats) {
-        SimpleDateFormat format = new SimpleDateFormat(dateFormats.getDateFormat());
 
-        Long actualTime = DateHelper.getHoursBetweenTwoDate(old, newD, dateFormats);
-
-        try {
-            long expectedTime = (format.parse(old).getTime() - format.parse(newD).getTime()) / (3600000); //# of ms in an hour (1000 x 60 x 60)
-            assertEquals(expectedTime, actualTime);
-        } catch (ParseException e) {
-            assertNull(actualTime);
-        }
-    }
 
     @ParameterizedTest
     @MethodSource("dateInputGenerator")

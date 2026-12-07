@@ -19,10 +19,17 @@ import static org.TestCaseGeneration.cases.DateHelper.getDateOnly;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
+ * This class tests getDateOnly(long) from Date Helper
  * @author Ali El-Khatib
  */
 public class DateOnlyLongTest {
 
+    /**
+     * Generates combinations that will be used by the test case generates to build test cases.
+     * This involves combinatorial and category partition. This is because the order is always 2, as there are no more
+     * characteristics
+     * @return a map of test input combinations
+     */
     private static HashMap<TestCaseInfo, Boolean> generateCombosForLongDateOnly() {
         HashMap<TestCaseInfo, Boolean> combos = new HashMap<>();
 
@@ -37,10 +44,20 @@ public class DateOnlyLongTest {
         return combos;
     }
 
+    /**
+     * Uses generated combos from generateCombosForLongDateOnly as an input into the utility function from DateHelperUtility
+     * to generate testcases
+     * @return stream of agruments to be used by parameterized test
+     */
     private static Stream<Arguments> generateTestCaseInputs() {
         return DateHelperUtility.generateTestCaseInputs(generateCombosForLongDateOnly());
     }
 
+    /**
+     * Uses the stream of inputs to test getDateOnly
+     * @param timestamp used as an input for the test
+     * @param test used for logging
+     */
     @ParameterizedTest
     @MethodSource("generateTestCaseInputs")
     void testGetDateOnly(Object timestamp, TestCaseInfo test) {

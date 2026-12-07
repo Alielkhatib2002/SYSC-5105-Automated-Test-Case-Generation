@@ -1,6 +1,7 @@
 package org.TestCaseGeneration.cases.QuadraticTests;
 
 /**
+ * Stores the real and imaginary values of two roots. It is used to support the testing of the quadratic solver
  * @author Ali El-Khatib
  * @author Hasan Al-Hasoo
  *
@@ -35,6 +36,11 @@ public class Roots {
         return root2Imaginary;
     }
 
+    /**
+     * Check equivalence with tolerance. This is done to avoid small double differences since they may not be exact in memory
+     * @param a
+     * @return
+     */
     public boolean equalsWithTolerance(Roots a) {
         double tolerance = 0.001;
 
