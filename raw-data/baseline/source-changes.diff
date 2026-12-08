@@ -1,0 +1,59 @@
+diff --git a/build.gradle.kts b/build.gradle.kts
+index 62bcbc4..fc571a6 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -47,19 +47,23 @@ pitest {
+     junit5PluginVersion.set("1.2.2")
+     skipFailingTests.set(true)
+ 
+-    targetClasses.set(
+-        setOf("org.TestCaseGeneration.cases.Quadratic")
+-    )
++    val selectedClass = project.findProperty("pitClass")?.toString()
++        ?: "org.TestCaseGeneration.cases.Quadratic"
++
++    targetClasses.set(setOf(selectedClass))
+ 
+     val selectedTests = project.findProperty("pitFilter")?.toString()
+-        ?: "org.TestCaseGeneration.cases.QuadraticTests.*Test"
++        ?: if (selectedClass == "org.TestCaseGeneration.cases.DateHelper")
++            "org.TestCaseGeneration.cases.DataHelperTests.DateHelper*Test*"
++        else
++            "org.TestCaseGeneration.cases.QuadraticTests.*Test"
+ 
+     targetTests.set(setOf(selectedTests))
+ 
+     println("PIT target tests: $selectedTests")
+ 
+-    verbose.set(true)
+-    threads.set(2)
++    verbose.set(false)
++    threads.set(1)
+     outputFormats.set(setOf("HTML", "XML"))
+     timestampedReports.set(false)
+ }
+diff --git a/gradle.properties b/gradle.properties
+new file mode 100644
+index 0000000..7937f1c
+--- /dev/null
++++ b/gradle.properties
+@@ -0,0 +1 @@
++org.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8
+\ No newline at end of file
+diff --git a/src/test/java/org/TestCaseGeneration/cases/DataHelperTests/BaseAbstractCategoryPartitionTest.java b/src/test/java/org/TestCaseGeneration/cases/DataHelperTests/BaseAbstractCategoryPartitionTest.java
+index 246c3fc..994bf8c 100644
+--- a/src/test/java/org/TestCaseGeneration/cases/DataHelperTests/BaseAbstractCategoryPartitionTest.java
++++ b/src/test/java/org/TestCaseGeneration/cases/DataHelperTests/BaseAbstractCategoryPartitionTest.java
+@@ -192,10 +192,10 @@ public abstract class BaseAbstractCategoryPartitionTest {
+         int min = calendar.get(Calendar.MINUTE);
+ 
+         if (calendar.get(Calendar.AM_PM) == Calendar.PM){
+-            amOrPm = "pm";
++            amOrPm = "PM";
+         }
+         else{
+-            amOrPm = "am";
++            amOrPm = "AM";
+         }
+ 
+         if(hour == 0){
