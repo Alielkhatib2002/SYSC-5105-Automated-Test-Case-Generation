@@ -49,22 +49,9 @@ public class DateOnlyLongTest {
      * to generate testcases
      * @return stream of agruments to be used by parameterized test
      */
-    private static Stream<Arguments> generateTestCaseInputs() {
+    public static Stream<Arguments> generateTestCaseInputs() {
         return DateHelperUtility.generateTestCaseInputs(generateCombosForLongDateOnly());
     }
 
-    /**
-     * Uses the stream of inputs to test getDateOnly
-     * @param timestamp used as an input for the test
-     * @param test used for logging
-     */
-    @ParameterizedTest
-    @MethodSource("generateTestCaseInputs")
-    void testGetDateOnly(Object timestamp, TestCaseInfo test) {
 
-        String dateFormat = "dd/MM/yyyy";
-        String expected = new SimpleDateFormat(dateFormat).format(Long.parseLong(timestamp.toString()));
-        assertEquals(expected, getDateOnly((long) timestamp));
-
-    }
 }
