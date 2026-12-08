@@ -2,7 +2,7 @@
 
 Five JUnit runs and one PIT run per program/technique; combined runs select all three technique classes.
 
-| Program | Technique | Tests/run | Failures/run | Main branch % | All class-family branch % | Mutation % | Mean ± sample SD (s) |
+| Program | Technique | Tests/run | Failures/run | Main branch % | Branch Coverage % | Mutation % | Mean ± sample SD (s) |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Quadratic | CategoryPartition | 70 | 6 | 76.47 | 76.47 | 68.33 | 0.291 ± 0.010 |
 | Quadratic | Combinatorial | 39 | 5 | 58.82 | 58.82 | 61.67 | 0.280 ± 0.047 |
@@ -15,7 +15,7 @@ Five JUnit runs and one PIT run per program/technique; combined runs select all 
 
 ## Numeric comparisons (second technique minus first)
 
-| Program | Comparison | Test count Δ | Main branch Δ (pp) | Family branch Δ (pp) | Mutation Δ (pp) | Mean time Δ (s) |
+| Program | Comparison | Test count Δ | Main branch Δ (pp) | Branch Coverage Δ (pp) | Mutation Δ (pp) | Mean time Δ (s) |
 |---|---|---:|---:|---:|---:|---:|
 | Quadratic | Combinatorial − CategoryPartition | -31.00 | -17.65 | -17.65 | -6.66 | -0.01 |
 | Quadratic | Metamorphic − CategoryPartition | +47.00 | -29.41 | -29.41 | -8.33 | +0.02 |
