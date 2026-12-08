@@ -87,7 +87,7 @@ public class DateHelperUtility {
      * @param combos
      * @return a stream of test inputs
      */
-    public static Stream<Arguments> generateTestCaseInputs(HashMap<TestCaseInfo, Boolean>  combos) {
+    public static Stream<Arguments> generateTestCaseInputs(LinkedHashMap<TestCaseInfo, Boolean>  combos) {
         List<Arguments> args = new ArrayList<>();
 
         for (TestCaseInfo info: combos.keySet()) {

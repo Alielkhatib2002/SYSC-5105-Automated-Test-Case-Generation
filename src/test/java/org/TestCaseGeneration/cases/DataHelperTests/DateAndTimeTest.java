@@ -11,6 +11,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 
 import java.text.SimpleDateFormat;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.stream.Stream;
 
 import static org.TestCaseGeneration.cases.DateHelper.getDateAndTime;
@@ -47,8 +48,8 @@ public class DateAndTimeTest {
      *  that the specific behaviour is being covered
      * @return combos
      */
-    private static HashMap<TestCaseInfo, Boolean> generateCombos(int order) {
-        HashMap<TestCaseInfo, Boolean> combos = new HashMap<>();
+    private static LinkedHashMap<TestCaseInfo, Boolean> generateCombos(int order) {
+        LinkedHashMap<TestCaseInfo, Boolean> combos = new LinkedHashMap<>();
 
         for (InputType type : InputType.values()) {
             for (Validity validity : Validity.values()) {

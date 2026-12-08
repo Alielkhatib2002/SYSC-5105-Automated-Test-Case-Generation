@@ -7,10 +7,7 @@ import org.TestCaseGeneration.cases.DataHelperTests.enums.SecondsBlock;
 import org.TestCaseGeneration.cases.DataHelperTests.records.TimeTestCaseInfo;
 import org.junit.jupiter.params.provider.Arguments;
 
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Stream;
 
 public class TimeOnlyTest {
@@ -20,9 +17,9 @@ public class TimeOnlyTest {
      * SecondsBlock and DateBlock.
      * @return Hashmap containing generated combinations and coverage status which is all initally set to false
      */
-    public static HashMap<TimeTestCaseInfo, Boolean> generateTimeCombinations(int order) {
+    public static LinkedHashMap<TimeTestCaseInfo, Boolean> generateTimeCombinations(int order) {
 
-        HashMap<TimeTestCaseInfo, Boolean> combinations = new HashMap<>();
+        LinkedHashMap<TimeTestCaseInfo, Boolean> combinations = new LinkedHashMap<>();
 
         for (Hour hour: Hour.values()){
             for (Minute minute: Minute.values()){
@@ -53,7 +50,7 @@ public class TimeOnlyTest {
 
     public static Stream<Arguments> generateCharacteristicCombos(int order){
 
-        HashMap<TimeTestCaseInfo, Boolean> combinations = generateTimeCombinations(order);
+        LinkedHashMap<TimeTestCaseInfo, Boolean> combinations = generateTimeCombinations(order);
         List<Arguments> testCases = new ArrayList<>();
 
         for (TimeTestCaseInfo test: combinations.keySet()){

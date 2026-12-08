@@ -48,8 +48,8 @@ public class PrettyifyDateTest {
      *  that the specific behaviour is being covered
      * @return combos
      */
-    static HashMap<TestCaseInfo, Boolean> generateCombos(int order) {
-        HashMap<TestCaseInfo, Boolean> combos = new HashMap<>();
+    static LinkedHashMap<TestCaseInfo, Boolean> generateCombos(int order) {
+        LinkedHashMap<TestCaseInfo, Boolean> combos = new LinkedHashMap<>();
 
         for (InputType type: InputType.values()) {
             for (Validity valid: Validity.values()) {
