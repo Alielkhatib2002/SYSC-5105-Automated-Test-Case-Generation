@@ -32,11 +32,11 @@ public class GetDesiredFormatTest {
     }
 
 
-    public static Stream<Arguments> generateTestCaseInputs(){
+    public static Stream<Arguments> generateTestCaseInputs(int order){
         List<Arguments> tests = new ArrayList<>();
 
         //TODO PrettifyDataTest.generateTestCaseInputs should probably be in some utility class since I reuse it herre
-        List<Arguments> inputs = PrettyifyDateTest.generateTestCaseInputs().toList();
+        List<Arguments> inputs = PrettyifyDateTest.generateTestCaseInputs(order).toList();
 
         for (Arguments args: inputs) {
             long timestap;
@@ -58,18 +58,7 @@ public class GetDesiredFormatTest {
 
         return tests.stream();
     }
-    /**
-     * Use the stream of inputs to test the dates
-     * @param format
-     * @param timestamp
-     */
-    @ParameterizedTest
-    @MethodSource("generateTestCaseInputs")
-    void testPrettifyDate(DateFormats format, long timestamp) {
-        SimpleDateFormat dateFormat = new SimpleDateFormat(format.getDateFormat(), Locale.getDefault());
 
-        assertEquals(dateFormat.format(timestamp), getDesiredFormat(format, timestamp));
-    }
 
 
 }

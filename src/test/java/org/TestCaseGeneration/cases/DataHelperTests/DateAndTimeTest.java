@@ -4,12 +4,14 @@ import org.TestCaseGeneration.cases.DataHelperTests.enums.InputType;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.Time;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.Validity;
 import org.TestCaseGeneration.cases.DataHelperTests.records.TestCaseInfo;
+import org.junit.jupiter.params.ParameterizedClass;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.text.SimpleDateFormat;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.stream.Stream;
 
 import static org.TestCaseGeneration.cases.DateHelper.getDateAndTime;
@@ -21,6 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  * Tests getDateAndTime
  * @author Ali El-Khatib
  */
+
 public class DateAndTimeTest {
 
     /**
@@ -38,7 +41,6 @@ public class DateAndTimeTest {
 
     }
 
-    private static int order = 3;
 
     /**
      *  Generates combinations that will be used by the test case generator to build test cases. This supports conbinatorial
@@ -46,8 +48,8 @@ public class DateAndTimeTest {
      *  that the specific behaviour is being covered
      * @return combos
      */
-    private static HashMap<TestCaseInfo, Boolean> generateCombos() {
-        HashMap<TestCaseInfo, Boolean> combos = new HashMap<>();
+    private static LinkedHashMap<TestCaseInfo, Boolean> generateCombos(int order) {
+        LinkedHashMap<TestCaseInfo, Boolean> combos = new LinkedHashMap<>();
 
         for (InputType type : InputType.values()) {
             for (Validity validity : Validity.values()) {
@@ -85,31 +87,9 @@ public class DateAndTimeTest {
      *
      * @return a stream to be used by the parameterized test
      */
-    private static Stream<Arguments> generateTestCaseInputs() {
-        return DateHelperUtility.generateTestCaseInputs(generateCombos());
+    public static Stream<Arguments> generateTestCaseInputs(int order) {
+        return DateHelperUtility.generateTestCaseInputs(generateCombos(order));
     }
 
-    /**
-     * Test getDateAndTime using the stream
-     * @param timestamp
-     * @param test
-     */
-    @ParameterizedTest
-    @MethodSource("generateTestCaseInputs")
-    void testGetDateAndTime(Object timestamp, TestCaseInfo test) {
 
-        if (test.validity() == Validity.INVALID) {
-            assertThrows(
-                    IllegalArgumentException.class, () -> getDateAndTime((String) timestamp)
-            );
-        } else {
-            String dateFormat = "dd/MM/yyyy, hh:mm a";
-            String expected = new SimpleDateFormat(dateFormat).format(Long.parseLong(timestamp.toString()));
-            if (test.type() == InputType.LONG) {
-                assertEquals(expected, getDateAndTime((long) timestamp));
-            } else {
-                assertEquals(expected, getDateAndTime((String) timestamp));
-            }
-        }
-    }
 }

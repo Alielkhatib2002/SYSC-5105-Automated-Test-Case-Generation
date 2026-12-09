@@ -1,4 +1,4 @@
-package org.TestCaseGeneration.cases.DataHelperTests.TimeDifferenceTests;
+package org.TestCaseGeneration.cases.DataHelperTests.records;
 
 import org.TestCaseGeneration.cases.DataHelperTests.enums.DayDifference;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.HourValidity;

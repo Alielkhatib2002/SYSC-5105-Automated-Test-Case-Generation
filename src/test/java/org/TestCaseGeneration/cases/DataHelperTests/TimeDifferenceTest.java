@@ -1,19 +1,16 @@
-package org.TestCaseGeneration.cases.DataHelperTests.TimeDifferenceTests;
+package org.TestCaseGeneration.cases.DataHelperTests;
 
 import org.TestCaseGeneration.cases.DataHelperTests.enums.DayDifference;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.HourValidity;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.TimeDifference;
+import org.TestCaseGeneration.cases.DataHelperTests.records.TimeDifferenceTestCaseInfo;
 import org.TestCaseGeneration.cases.DateHelper;
-import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.MethodSource;
 
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.stream.Stream;
 
-import static java.util.stream.Collectors.toList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
@@ -27,9 +24,7 @@ public class TimeDifferenceTest {
         return generateTimeDifferenceInputs(5);
     }
 
-    static Stream<Arguments> generateDaysBetweenTestInputs() {
-        return generateTimeDifferenceInputs(5);
-    }
+
 
     /**
      * @author Hasan Al-Hasoo
@@ -38,9 +33,9 @@ public class TimeDifferenceTest {
      * This method is used to feed combination and category partition tests
      * @return stream of test inputs
      */
-    static Stream<Arguments> generateTimeDifferenceInputs(int order){
+    public static Stream<Arguments> generateTimeDifferenceInputs(int order){
 
-        HashMap<TimeDifferenceTestCaseInfo, Boolean> combinations = new HashMap<>();
+        LinkedHashMap<TimeDifferenceTestCaseInfo, Boolean> combinations = new LinkedHashMap<>();
 
         for (TimeDifference status: TimeDifference.values()) {
             for (DateHelper.DateFormats dateFormats : DateHelper.DateFormats.values()) {
@@ -84,10 +79,10 @@ public class TimeDifferenceTest {
             }
         }
 
-        return generateHoursTestCaseInputs(combinations);
+        return generateTimeDifferenceTestCaseInputs(combinations);
     }
 
-    public static Stream<Arguments> generateHoursTestCaseInputs(HashMap<TimeDifferenceTestCaseInfo, Boolean> combos){
+    public static Stream<Arguments> generateTimeDifferenceTestCaseInputs(LinkedHashMap<TimeDifferenceTestCaseInfo, Boolean> combos){
         List<Arguments> args = new ArrayList<>();
 
         for (TimeDifferenceTestCaseInfo info: combos.keySet()) {
@@ -187,48 +182,5 @@ public class TimeDifferenceTest {
     }
 
 
-    @ParameterizedTest
-    @MethodSource("generateHoursBetweenTestInputs")
-    void testGetHoursBetweenTwoDate(String old,String newD, DateHelper.DateFormats dateFormats) {
-        SimpleDateFormat format = new SimpleDateFormat(dateFormats.getDateFormat());
 
-        Long actualTime = DateHelper.getHoursBetweenTwoDate(old, newD, dateFormats);
-
-        try {
-            long expectedTime = (format.parse(old).getTime() - format.parse(newD).getTime()) / (3600000); //# of ms in an hour (1000 x 60 x 60)
-            assertEquals(expectedTime, actualTime);
-        } catch (ParseException e) {
-            assertNull(actualTime);
-        }
-    }
-
-    @ParameterizedTest
-    @MethodSource("generateMinutesBetweenTestInputs")
-    void testGetMinutesBetweenTwoDate(String old,String newD, DateHelper.DateFormats dateFormats) {
-        SimpleDateFormat format = new SimpleDateFormat(dateFormats.getDateFormat());
-
-        Long actualTime = DateHelper.getMinutesBetweenTwoDates(old, newD, dateFormats);
-
-        try {
-            long expectedTime = (format.parse(old).getTime() - format.parse(newD).getTime()) / (60000); //# of ms in an hour (1000 x 60 x 60)
-            assertEquals(expectedTime, actualTime);
-        } catch (ParseException e) {
-            assertNull(actualTime);
-        }
-    }
-
-    @ParameterizedTest
-    @MethodSource("generateDaysBetweenTestInputs")
-    void testGetDaysBetweenTwoDate(String old,String newD, DateHelper.DateFormats dateFormats) {
-        SimpleDateFormat format = new SimpleDateFormat(dateFormats.getDateFormat());
-
-        Long actualTime = DateHelper.getDaysBetweenTwoDate(old, newD, dateFormats);
-
-        try {
-            long expectedTime = (format.parse(old).getTime() - format.parse(newD).getTime()) / (86400000); //# of ms in an hour (1000 x 60 x 60)
-            assertEquals(expectedTime, actualTime);
-        } catch (ParseException e) {
-            assertNull(actualTime);
-        }
-    }
 }
