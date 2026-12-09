@@ -1,7 +1,7 @@
 package org.TestCaseGeneration.cases.DataHelperTests.DateOnlyTests;
 
 import org.TestCaseGeneration.cases.DataHelperTests.DateHelperUtility;
-import org.TestCaseGeneration.cases.DataHelperTests.TestCaseInfo;
+import org.TestCaseGeneration.cases.DataHelperTests.records.TestCaseInfo;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.Date;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.InputType;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.Time;

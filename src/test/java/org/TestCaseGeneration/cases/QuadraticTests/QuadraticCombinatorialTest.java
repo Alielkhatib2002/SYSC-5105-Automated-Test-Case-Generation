@@ -1,5 +1,6 @@
 package org.TestCaseGeneration.cases.QuadraticTests;
 
+import org.TestCaseGeneration.cases.Quadratic;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -49,10 +50,10 @@ class QuadraticCombinatorialTest {
 
 
     /**
-     * This function should find the combinations, and generate some stream that covers all the combinations in the given order
-     * testing to be used as method source
-     * @param order
-     * @return
+     * @author Hasan Al-Hasoo
+     * This function should find the pairs, and generate some stream that covers pairwise testing to be used as a
+     * method source
+     * @return pairwise input stream
      */
     public static Stream<Arguments> generateInputs(int order) {
         Map<List<Object>, Boolean> combos = generateCombos(order);
@@ -113,7 +114,7 @@ class QuadraticCombinatorialTest {
                 }
             }
 
-            if (!found){
+            if (!found){ //we use !found so the outer loop doesnt break and we want to continue always if we made it here.
                 continue;
             }
 
@@ -224,7 +225,6 @@ class QuadraticCombinatorialTest {
         }
 
     }
-
 
 
 

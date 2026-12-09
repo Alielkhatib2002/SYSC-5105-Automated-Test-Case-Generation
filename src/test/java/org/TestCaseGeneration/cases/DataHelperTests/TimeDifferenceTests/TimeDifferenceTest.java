@@ -31,6 +31,13 @@ public class TimeDifferenceTest {
         return generateTimeDifferenceInputs(5);
     }
 
+    /**
+     * @author Hasan Al-Hasoo
+     * Generator method for that is used to generate inputs passed to the method
+     * generateHoursTestCaseInputs. This method handles 5 orders since there are 5 characteristics.
+     * This method is used to feed combination and category partition tests
+     * @return stream of test inputs
+     */
     static Stream<Arguments> generateTimeDifferenceInputs(int order){
 
         HashMap<TimeDifferenceTestCaseInfo, Boolean> combinations = new HashMap<>();

@@ -2,6 +2,8 @@ package org.TestCaseGeneration.cases.DataHelperTests;
 
 import org.TestCaseGeneration.cases.DataHelperTests.enums.*;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.Date;
+import org.TestCaseGeneration.cases.DataHelperTests.records.TestCaseInfo;
+import org.TestCaseGeneration.cases.DataHelperTests.records.TimeTestCaseInfo;
 import org.junit.jupiter.params.provider.Arguments;
 
 import java.time.LocalDate;

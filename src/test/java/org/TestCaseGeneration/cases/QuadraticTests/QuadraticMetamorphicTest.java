@@ -38,10 +38,10 @@ public class QuadraticMetamorphicTest {
     }
 
     /**
+     * @author Hasan Al-Hasoo
      * Generates the test inputs for metamorphic testing.
      * @return input stream
      */
-
     public static Stream<Arguments> generateMetamorphicInputs() {
 
         List<Arguments> input = new ArrayList<>();
@@ -57,6 +57,10 @@ public class QuadraticMetamorphicTest {
         return input.stream();
     }
 
+    /**
+     * Testcase generator for complex roots
+     * @return a stream of input values for testing complex roots with a negative discriminant
+     */
     public static Stream<Arguments> generateComplexRoots() {
 
         List<Arguments> input = new ArrayList<>();
@@ -78,6 +82,7 @@ public class QuadraticMetamorphicTest {
     }
 
     /**
+     * @author Hasan Al-Hasoo
      * Extracts roots from the output stream
      * @param a a value
      * @param b value
@@ -97,28 +102,13 @@ public class QuadraticMetamorphicTest {
         return rootList;
     }
 
-    private boolean compareOriginalAndModifiedRootLists(Double[] originalList, Double[] modifiedList){
-
-        boolean isSameOrder = isExactRoot(originalList[0],originalList[1], modifiedList[0], modifiedList[1])
-                && isExactRoot(originalList[2],originalList[3], modifiedList[2], modifiedList[3]);
-
-        boolean isReverseOrder = isExactRoot(originalList[0],originalList[1], modifiedList[2], modifiedList[3])
-                && isExactRoot(originalList[2],originalList[3], modifiedList[0], modifiedList[1]);
-
-        return isReverseOrder || isSameOrder;
-    }
-
     /**
-     * @return true if the difference betwen real values and imaginary values falls or equal to 0.000001.
-     * False otherwise
+     * @author Hasan Al-Hasoo
+     * Scaling test done by multiplying all values by x (2 in this case)
+     * @param a value
+     * @param b value
+     * @param c value
      */
-    private boolean isExactRoot(double realVal1, double imagVal1, double realVal2, double imagVal2){
-
-        return (Math.abs(realVal1 - realVal2) <= 0.000001) &&  ((Math.abs(imagVal1 - imagVal2) <= 0.000001));
-    }
-
-
-
     @ParameterizedTest
     @MethodSource("generateMetamorphicInputs")
     void testScale(double a, double b, double c) {
@@ -137,6 +127,13 @@ public class QuadraticMetamorphicTest {
         originalOut.println("--------------------------------------------------------------------------------------");
     }
 
+    /**
+     * @author Hasan Al-Hasoo
+     * Test negation of all values relation
+     * @param a value
+     * @param b value
+     * @param c value
+     */
     @ParameterizedTest
     @MethodSource("generateMetamorphicInputs")
     void testNegativeValues(double a, double b, double c) {
@@ -155,6 +152,13 @@ public class QuadraticMetamorphicTest {
         originalOut.println("--------------------------------------------------------------------------------------");
     }
 
+    /**
+     * @author Hasan Al-Hasoo
+     * Negate only b value test
+     * @param a value
+     * @param b value
+     * @param c value
+     */
     @ParameterizedTest
     @MethodSource("generateMetamorphicInputs") //doesnt work yet
     void testNegateOnlyB(double a, double b, double c) {
@@ -175,6 +179,13 @@ public class QuadraticMetamorphicTest {
         originalOut.println("--------------------------------------------------------------------------------------");
     }
 
+    /**
+     * @author Hasan Al-Hasoo
+     * Reciprocal test
+     * @param a value
+     * @param b value
+     * @param c value
+     */
     @ParameterizedTest
     @MethodSource("generateMetamorphicInputs") //TBD
     void testReciprocal(double a, double b, double c) {
@@ -216,8 +227,15 @@ public class QuadraticMetamorphicTest {
         originalOut.println("--------------------------------------------------------------------------------------");
     }
 
+    /**
+     * @author Hasan Al-Hasoo
+     * Complex root test
+     * @param a value
+     * @param b value
+     * @param c value
+     */
     @ParameterizedTest
-    @MethodSource("generateComplexRoots") //TBD
+    @MethodSource("generateComplexRoots")
     void testComplexRoot(double a, double b, double c) {
 
         Roots originalList = extractRoots(a,b,c);

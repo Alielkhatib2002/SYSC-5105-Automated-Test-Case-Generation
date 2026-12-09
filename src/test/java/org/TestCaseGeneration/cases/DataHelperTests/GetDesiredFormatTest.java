@@ -2,6 +2,7 @@ package org.TestCaseGeneration.cases.DataHelperTests;
 
 import org.TestCaseGeneration.cases.DataHelperTests.enums.InputType;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.Validity;
+import org.TestCaseGeneration.cases.DataHelperTests.records.TestCaseInfo;
 import org.TestCaseGeneration.cases.DateHelper.DateFormats;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
