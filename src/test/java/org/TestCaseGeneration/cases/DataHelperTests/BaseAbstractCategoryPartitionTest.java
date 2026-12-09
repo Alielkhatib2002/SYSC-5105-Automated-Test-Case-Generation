@@ -192,10 +192,10 @@ public abstract class BaseAbstractCategoryPartitionTest {
         int min = calendar.get(Calendar.MINUTE);
 
         if (calendar.get(Calendar.AM_PM) == Calendar.PM){
-            amOrPm = "pm";
+            amOrPm = "PM";
         }
         else{
-            amOrPm = "am";
+            amOrPm = "AM";
         }
 
         if(hour == 0){
