@@ -58,6 +58,10 @@ public class DateHelperMetamorphicTest {
         assertEquals(-originalDateResult, newDateResult);
     }
 
+    /**
+     * Check if getHoursBetweenTwoDate is equal to getDaysBetweenTwoDate for  the same date after converting hours to minutes
+     * @param days
+     */
     @ParameterizedTest
     @MethodSource("generateValuesForDataReversalRelation")
     void testTimeBetweenMinuteToHours(int days){
@@ -83,6 +87,10 @@ public class DateHelperMetamorphicTest {
         assertEquals(hourDiff * 60, minDiff);
     }
 
+    /**
+     * Check if getHoursBetweenTwoDate is equal to getDaysBetweenTwoDate for  the same date after converting days to hours
+     * @param days
+     */
     @ParameterizedTest
     @MethodSource("generateValuesForDataReversalRelation")
     void testTimeBetweenDaysToHours(int days){
@@ -108,6 +116,10 @@ public class DateHelperMetamorphicTest {
         assertEquals(hourDiff, dayDiff  * 24);
     }
 
+    /**
+     * Check if getMinutesBetweenTwoDates is equal to getDaysBetweenTwoDate for  the same date after converting days to minutes
+     * @param days
+     */
     @ParameterizedTest
     @MethodSource("generateValuesForDataReversalRelation")
     void testTimeBetweenDaysToMinutess(int days){

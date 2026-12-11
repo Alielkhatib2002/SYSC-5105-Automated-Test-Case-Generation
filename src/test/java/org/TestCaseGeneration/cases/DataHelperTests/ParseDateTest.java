@@ -10,7 +10,16 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.stream.Stream;
 
+/**
+ * @author Hasan Al-Hasoo
+ *
+ */
 public class ParseDateTest {
+
+    /**
+     * Generates a stream of input testcases for Parse Date
+     * @return stream of cases
+     */
     public static Stream<Arguments> parseDateGenerator(){
         List<Arguments> testCases = new ArrayList<>();
 

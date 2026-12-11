@@ -22,6 +22,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class GetDesiredFormatTest {
 
+    /**
+     * Tests basic desired format with on date formats input
+     */
     @Test
     void testGetDesiredFormat(){
         for (DateFormats loopFormat: DateFormats.values()) {
@@ -32,6 +35,11 @@ public class GetDesiredFormatTest {
     }
 
 
+    /**
+     * Generates a strem of inputs to be used in get desired format.
+     * @param order
+     * @return
+     */
     public static Stream<Arguments> generateTestCaseInputs(int order){
         List<Arguments> tests = new ArrayList<>();
 

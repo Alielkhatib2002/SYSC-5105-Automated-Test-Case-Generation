@@ -1,6 +1,6 @@
 # Experiment environment
 Phase: after
-Started: 2026-12-11T16:13:40.132158-05:00
+Started: 2026-12-11T16:40:06.488932-05:00
 OS: Windows-10-10.0.26300-SP0
 CPU: AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD / logical CPUs: 16
 Python: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
@@ -40,8 +40,9 @@ Daemon JVM:    C:\Program Files\Microsoft\jdk-21.0.13.102-hotspot (no Daemon JVM
 OS:            Windows 11 10.0 amd64
 
 Git commit:
-4f7b2684147a35fa61b5f6bba2a91a7f1f5e025e
+d0fead7b84014ebc87635655121a0c44afafbfd3
 Git status:
+M .idea/misc.xml
 D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/index.html
 D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/branchfc.gif
 D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/branchnc.gif

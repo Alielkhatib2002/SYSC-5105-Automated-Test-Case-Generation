@@ -10,7 +10,16 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Stream;
 
+/**
+ * @author Hasan Al-Hasoo
+ *
+ */
 public class ParseAnyDateTest {
+
+    /**
+     * Generates a stream of input testcases for Parse any Date
+     * @return stream of cases
+     */
     public static Stream<Arguments> parseAnyDateCombinations(){
         List<Arguments> testCases = new ArrayList<>();
 
