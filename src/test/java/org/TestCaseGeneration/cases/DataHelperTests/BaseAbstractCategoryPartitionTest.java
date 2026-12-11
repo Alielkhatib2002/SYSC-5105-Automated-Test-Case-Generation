@@ -21,7 +21,7 @@ import java.util.Calendar;
 import java.util.Locale;
 import java.util.stream.Stream;
 
-import static org.TestCaseGeneration.cases.DataHelperTests.TimeDifferenceTest.generateTimeDifferenceInputs;
+import static org.TestCaseGeneration.cases.DataHelperTests.TimeDifferenceTests.TimeDifferenceTest.generateTimeDifferenceInputs;
 import static org.TestCaseGeneration.cases.DateHelper.*;
 import static org.TestCaseGeneration.cases.DateHelper.getDateAndTime;
 import static org.junit.jupiter.api.Assertions.*;
