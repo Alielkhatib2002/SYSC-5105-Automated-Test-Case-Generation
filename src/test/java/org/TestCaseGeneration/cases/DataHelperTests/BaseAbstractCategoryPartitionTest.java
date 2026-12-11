@@ -287,6 +287,14 @@ public abstract class BaseAbstractCategoryPartitionTest {
 
     }
 
+    @Test
+    void testGetDesiredFormat() {
+        for (DateFormats dateFormat: DateFormats.values()) {
+            SimpleDateFormat f = new SimpleDateFormat(dateFormat.getDateFormat(), Locale.getDefault());
+            assertEquals(getDesiredFormat(dateFormat), f.format(new java.util.Date()));
+        }
+    }
+
 
     public static Stream<Arguments> prettifyStream(){
         if (testType == TestType.CATEGORY) {
