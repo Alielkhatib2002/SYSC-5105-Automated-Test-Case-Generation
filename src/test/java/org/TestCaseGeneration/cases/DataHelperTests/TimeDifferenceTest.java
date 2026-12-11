@@ -1,4 +1,4 @@
-package org.TestCaseGeneration.cases.DataHelperTests.TimeDifferenceTests;
+package org.TestCaseGeneration.cases.DataHelperTests;
 
 import org.TestCaseGeneration.cases.DataHelperTests.enums.DayDifference;
 import org.TestCaseGeneration.cases.DataHelperTests.enums.HourValidity;
@@ -41,7 +41,7 @@ public class TimeDifferenceTest {
      */
     public static Stream<Arguments> generateTimeDifferenceInputs(int order){
 
-        HashMap<TimeDifferenceTestCaseInfo, Boolean> combinations = new HashMap<>();
+        LinkedHashMap<TimeDifferenceTestCaseInfo, Boolean> combinations = new LinkedHashMap<>();
 
         for (TimeDifference status: TimeDifference.values()) {
             for (DateHelper.DateFormats dateFormats : DateHelper.DateFormats.values()) {
@@ -88,7 +88,7 @@ public class TimeDifferenceTest {
         return generateHoursTestCaseInputs(combinations);
     }
 
-    public static Stream<Arguments> generateHoursTestCaseInputs(HashMap<TimeDifferenceTestCaseInfo, Boolean> combos){
+    public static Stream<Arguments> generateHoursTestCaseInputs(LinkedHashMap<TimeDifferenceTestCaseInfo, Boolean> combos){
         List<Arguments> args = new ArrayList<>();
 
         for (TimeDifferenceTestCaseInfo info: combos.keySet()) {
