@@ -37,7 +37,7 @@ public class DateOnlyStringTest {
      * combinatorial and category partition
      * @return a stream of test cases
      */
-    private static Stream<Arguments> generateTestCaseInputs(){
+    public static Stream<Arguments> generateTestCaseInputs(){
         List<Arguments> args = new ArrayList<>();
 
         long leapDay = LocalDate.of(2020, 2, 29).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli();
@@ -81,15 +81,5 @@ public class DateOnlyStringTest {
         return args.stream();
     }
 
-    /**
-     * Uses the stream of inputs to test getDateOnly
-     * @param date the date
-     * @param expected expected val
-     * @param format the date format
-     */
-    @ParameterizedTest
-    @MethodSource("generateTestCaseInputs")
-    void testGetDateOnly(String date, long expected, DateFormats format){
-        assertEquals(expected, getDateOnly(date));
-    }
+
 }

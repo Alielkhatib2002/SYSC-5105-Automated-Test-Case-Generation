@@ -1,0 +1,577 @@
+# Experiment environment
+Phase: after
+Started: 2026-12-11T16:40:06.488932-05:00
+OS: Windows-10-10.0.26300-SP0
+CPU: AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD / logical CPUs: 16
+Python: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+JAVA_TOOL_OPTIONS: (unset)
+Local timezone: ('Eastern Standard Time', 'Eastern Daylight Time')
+Locale environment: (unset)
+
+Java:
+    file.encoding = UTF-8
+    java.runtime.name = OpenJDK Runtime Environment
+    java.vendor = Microsoft
+    java.vendor.url = https://www.microsoft.com
+    java.vendor.url.bug = https://github.com/microsoft/openjdk/issues
+    java.vendor.version = Microsoft-16059585
+    java.version = 21.0.13.1
+    java.version.date = 2026-11-17
+    java.vm.name = OpenJDK 64-Bit Server VM
+    os.arch = amd64
+    user.country = US
+    user.language = en
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Microsoft-16059585 (build 21.0.13.1+2-LTS)
+
+Gradle:
+------------------------------------------------------------
+Gradle 9.3.0
+------------------------------------------------------------
+
+Build time:    2026-01-16 11:14:22 UTC
+Revision:      701205ed2f78811508466c8e1952304c2ea869f5
+
+Kotlin:        2.2.21
+Groovy:        4.0.29
+Ant:           Apache Ant(TM) version 1.10.15 compiled on August 25 2024
+Launcher JVM:  21.0.13.1 (Microsoft 21.0.13.1+2-LTS)
+Daemon JVM:    C:\Program Files\Microsoft\jdk-21.0.13.102-hotspot (no Daemon JVM specified, using current Java home)
+OS:            Windows 11 10.0 amd64
+
+Git commit:
+d0fead7b84014ebc87635655121a0c44afafbfd3
+Git status:
+M .idea/misc.xml
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/index.html
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/branchfc.gif
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/branchnc.gif
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/branchpc.gif
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/bundle.gif
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/class.gif
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/down.gif
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/greenbar.gif
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/group.gif
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/method.gif
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/package.gif
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/prettify.css
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/prettify.js
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/redbar.gif
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/report.css
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/report.gif
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/session.gif
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/sort.gif
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/sort.js
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/source.gif
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-resources/up.gif
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/jacoco-sessions.html
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/DateHelper$1.html
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/DateHelper$2.html
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/DateHelper$DateFormats.html
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/DateHelper.html
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/DateHelper.java.html
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/Quadratic.html
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/Quadratic.java.html
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/index.html
+D  raw-data/after/DateHelper/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/index.source.html
+D  raw-data/after/DateHelper/CategoryPartition/jacoco.csv
+D  raw-data/after/DateHelper/CategoryPartition/pit.log.gz
+D  raw-data/after/DateHelper/CategoryPartition/pitest/index.html
+D  raw-data/after/DateHelper/CategoryPartition/pitest/mutations.xml
+D  raw-data/after/DateHelper/CategoryPartition/pitest/org.TestCaseGeneration.cases/DateHelper.java.html
+D  raw-data/after/DateHelper/CategoryPartition/pitest/org.TestCaseGeneration.cases/index.html
+D  raw-data/after/DateHelper/CategoryPartition/pitest/style.css
+D  raw-data/after/DateHelper/CategoryPartition/run1/gradle.log.gz
+D  raw-data/after/DateHelper/CategoryPartition/run1/jacoco.xml
+D  raw-data/after/DateHelper/CategoryPartition/run1/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCategoryPartitionTests.xml.gz
+D  raw-data/after/DateHelper/CategoryPartition/run2/gradle.log.gz
+D  raw-data/after/DateHelper/CategoryPartition/run2/jacoco.xml
+D  raw-data/after/DateHelper/CategoryPartition/run2/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCategoryPartitionTests.xml.gz
+D  raw-data/after/DateHelper/CategoryPartition/run3/gradle.log.gz
+D  raw-data/after/DateHelper/CategoryPartition/run3/jacoco.xml
+D  raw-data/after/DateHelper/CategoryPartition/run3/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCategoryPartitionTests.xml.gz
+D  raw-data/after/DateHelper/CategoryPartition/run4/gradle.log.gz
+D  raw-data/after/DateHelper/CategoryPartition/run4/jacoco.xml
+D  raw-data/after/DateHelper/CategoryPartition/run4/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCategoryPartitionTests.xml.gz
+D  raw-data/after/DateHelper/CategoryPartition/run5/gradle.log.gz
+D  raw-data/after/DateHelper/CategoryPartition/run5/jacoco.xml
+D  raw-data/after/DateHelper/CategoryPartition/run5/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCategoryPartitionTests.xml.gz
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/index.html
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/branchfc.gif
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/branchnc.gif
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/branchpc.gif
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/bundle.gif
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/class.gif
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/down.gif
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/greenbar.gif
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/group.gif
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/method.gif
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/package.gif
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/prettify.css
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/prettify.js
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/redbar.gif
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/report.css
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/report.gif
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/session.gif
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/sort.gif
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/sort.js
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/source.gif
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-resources/up.gif
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/jacoco-sessions.html
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/DateHelper$1.html
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/DateHelper$2.html
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/DateHelper$DateFormats.html
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/DateHelper.html
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/DateHelper.java.html
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/Quadratic.html
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/Quadratic.java.html
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/index.html
+D  raw-data/after/DateHelper/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/index.source.html
+D  raw-data/after/DateHelper/Combinatorial/jacoco.csv
+D  raw-data/after/DateHelper/Combinatorial/pit.log.gz
+D  raw-data/after/DateHelper/Combinatorial/pitest/index.html
+D  raw-data/after/DateHelper/Combinatorial/pitest/mutations.xml
+D  raw-data/after/DateHelper/Combinatorial/pitest/org.TestCaseGeneration.cases/DateHelper.java.html
+D  raw-data/after/DateHelper/Combinatorial/pitest/org.TestCaseGeneration.cases/index.html
+D  raw-data/after/DateHelper/Combinatorial/pitest/style.css
+D  raw-data/after/DateHelper/Combinatorial/run1/gradle.log.gz
+D  raw-data/after/DateHelper/Combinatorial/run1/jacoco.xml
+D  raw-data/after/DateHelper/Combinatorial/run1/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCombinatorialTests.xml.gz
+D  raw-data/after/DateHelper/Combinatorial/run2/gradle.log.gz
+D  raw-data/after/DateHelper/Combinatorial/run2/jacoco.xml
+D  raw-data/after/DateHelper/Combinatorial/run2/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCombinatorialTests.xml.gz
+D  raw-data/after/DateHelper/Combinatorial/run3/gradle.log.gz
+D  raw-data/after/DateHelper/Combinatorial/run3/jacoco.xml
+D  raw-data/after/DateHelper/Combinatorial/run3/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCombinatorialTests.xml.gz
+D  raw-data/after/DateHelper/Combinatorial/run4/gradle.log.gz
+D  raw-data/after/DateHelper/Combinatorial/run4/jacoco.xml
+D  raw-data/after/DateHelper/Combinatorial/run4/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCombinatorialTests.xml.gz
+D  raw-data/after/DateHelper/Combinatorial/run5/gradle.log.gz
+D  raw-data/after/DateHelper/Combinatorial/run5/jacoco.xml
+D  raw-data/after/DateHelper/Combinatorial/run5/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCombinatorialTests.xml.gz
+D  raw-data/after/DateHelper/Combined/jacoco-html/index.html
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/branchfc.gif
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/branchnc.gif
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/branchpc.gif
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/bundle.gif
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/class.gif
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/down.gif
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/greenbar.gif
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/group.gif
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/method.gif
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/package.gif
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/prettify.css
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/prettify.js
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/redbar.gif
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/report.css
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/report.gif
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/session.gif
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/sort.gif
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/sort.js
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/source.gif
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-resources/up.gif
+D  raw-data/after/DateHelper/Combined/jacoco-html/jacoco-sessions.html
+D  raw-data/after/DateHelper/Combined/jacoco-html/org.TestCaseGeneration.cases/DateHelper$1.html
+D  raw-data/after/DateHelper/Combined/jacoco-html/org.TestCaseGeneration.cases/DateHelper$2.html
+D  raw-data/after/DateHelper/Combined/jacoco-html/org.TestCaseGeneration.cases/DateHelper$DateFormats.html
+D  raw-data/after/DateHelper/Combined/jacoco-html/org.TestCaseGeneration.cases/DateHelper.html
+D  raw-data/after/DateHelper/Combined/jacoco-html/org.TestCaseGeneration.cases/DateHelper.java.html
+D  raw-data/after/DateHelper/Combined/jacoco-html/org.TestCaseGeneration.cases/Quadratic.html
+D  raw-data/after/DateHelper/Combined/jacoco-html/org.TestCaseGeneration.cases/Quadratic.java.html
+D  raw-data/after/DateHelper/Combined/jacoco-html/org.TestCaseGeneration.cases/index.html
+D  raw-data/after/DateHelper/Combined/jacoco-html/org.TestCaseGeneration.cases/index.source.html
+D  raw-data/after/DateHelper/Combined/jacoco.csv
+D  raw-data/after/DateHelper/Combined/pit.log.gz
+D  raw-data/after/DateHelper/Combined/pitest/index.html
+D  raw-data/after/DateHelper/Combined/pitest/mutations.xml
+D  raw-data/after/DateHelper/Combined/pitest/org.TestCaseGeneration.cases/DateHelper.java.html
+D  raw-data/after/DateHelper/Combined/pitest/org.TestCaseGeneration.cases/index.html
+D  raw-data/after/DateHelper/Combined/pitest/style.css
+D  raw-data/after/DateHelper/Combined/run1/gradle.log.gz
+D  raw-data/after/DateHelper/Combined/run1/jacoco.xml
+D  raw-data/after/DateHelper/Combined/run1/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCategoryPartitionTests.xml.gz
+D  raw-data/after/DateHelper/Combined/run1/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCombinatorialTests.xml.gz
+D  raw-data/after/DateHelper/Combined/run1/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperMetamorphicTest.xml.gz
+D  raw-data/after/DateHelper/Combined/run2/gradle.log.gz
+D  raw-data/after/DateHelper/Combined/run2/jacoco.xml
+D  raw-data/after/DateHelper/Combined/run2/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCategoryPartitionTests.xml.gz
+D  raw-data/after/DateHelper/Combined/run2/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCombinatorialTests.xml.gz
+D  raw-data/after/DateHelper/Combined/run2/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperMetamorphicTest.xml.gz
+D  raw-data/after/DateHelper/Combined/run3/gradle.log.gz
+D  raw-data/after/DateHelper/Combined/run3/jacoco.xml
+D  raw-data/after/DateHelper/Combined/run3/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCategoryPartitionTests.xml.gz
+D  raw-data/after/DateHelper/Combined/run3/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCombinatorialTests.xml.gz
+D  raw-data/after/DateHelper/Combined/run3/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperMetamorphicTest.xml.gz
+D  raw-data/after/DateHelper/Combined/run4/gradle.log.gz
+D  raw-data/after/DateHelper/Combined/run4/jacoco.xml
+D  raw-data/after/DateHelper/Combined/run4/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCategoryPartitionTests.xml.gz
+D  raw-data/after/DateHelper/Combined/run4/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCombinatorialTests.xml.gz
+D  raw-data/after/DateHelper/Combined/run4/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperMetamorphicTest.xml.gz
+D  raw-data/after/DateHelper/Combined/run5/gradle.log.gz
+D  raw-data/after/DateHelper/Combined/run5/jacoco.xml
+D  raw-data/after/DateHelper/Combined/run5/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCategoryPartitionTests.xml.gz
+D  raw-data/after/DateHelper/Combined/run5/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperCombinatorialTests.xml.gz
+D  raw-data/after/DateHelper/Combined/run5/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperMetamorphicTest.xml.gz
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/index.html
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/branchfc.gif
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/branchnc.gif
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/branchpc.gif
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/bundle.gif
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/class.gif
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/down.gif
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/greenbar.gif
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/group.gif
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/method.gif
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/package.gif
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/prettify.css
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/prettify.js
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/redbar.gif
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/report.css
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/report.gif
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/session.gif
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/sort.gif
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/sort.js
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/source.gif
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-resources/up.gif
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/jacoco-sessions.html
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/DateHelper$1.html
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/DateHelper$2.html
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/DateHelper$DateFormats.html
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/DateHelper.html
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/DateHelper.java.html
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/Quadratic.html
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/Quadratic.java.html
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/index.html
+D  raw-data/after/DateHelper/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/index.source.html
+D  raw-data/after/DateHelper/Metamorphic/jacoco.csv
+D  raw-data/after/DateHelper/Metamorphic/pit.log.gz
+D  raw-data/after/DateHelper/Metamorphic/pitest/index.html
+D  raw-data/after/DateHelper/Metamorphic/pitest/mutations.xml
+D  raw-data/after/DateHelper/Metamorphic/pitest/org.TestCaseGeneration.cases/DateHelper.java.html
+D  raw-data/after/DateHelper/Metamorphic/pitest/org.TestCaseGeneration.cases/index.html
+D  raw-data/after/DateHelper/Metamorphic/pitest/style.css
+D  raw-data/after/DateHelper/Metamorphic/run1/gradle.log.gz
+D  raw-data/after/DateHelper/Metamorphic/run1/jacoco.xml
+D  raw-data/after/DateHelper/Metamorphic/run1/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperMetamorphicTest.xml.gz
+D  raw-data/after/DateHelper/Metamorphic/run2/gradle.log.gz
+D  raw-data/after/DateHelper/Metamorphic/run2/jacoco.xml
+D  raw-data/after/DateHelper/Metamorphic/run2/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperMetamorphicTest.xml.gz
+D  raw-data/after/DateHelper/Metamorphic/run3/gradle.log.gz
+D  raw-data/after/DateHelper/Metamorphic/run3/jacoco.xml
+D  raw-data/after/DateHelper/Metamorphic/run3/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperMetamorphicTest.xml.gz
+D  raw-data/after/DateHelper/Metamorphic/run4/gradle.log.gz
+D  raw-data/after/DateHelper/Metamorphic/run4/jacoco.xml
+D  raw-data/after/DateHelper/Metamorphic/run4/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperMetamorphicTest.xml.gz
+D  raw-data/after/DateHelper/Metamorphic/run5/gradle.log.gz
+D  raw-data/after/DateHelper/Metamorphic/run5/jacoco.xml
+D  raw-data/after/DateHelper/Metamorphic/run5/junit/TEST-org.TestCaseGeneration.cases.DataHelperTests.DateHelperMetamorphicTest.xml.gz
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/index.html
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/branchfc.gif
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/branchnc.gif
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/branchpc.gif
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/bundle.gif
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/class.gif
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/down.gif
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/greenbar.gif
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/group.gif
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/method.gif
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/package.gif
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/prettify.css
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/prettify.js
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/redbar.gif
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/report.css
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/report.gif
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/session.gif
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/sort.gif
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/sort.js
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/source.gif
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-resources/up.gif
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/jacoco-sessions.html
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/DateHelper$1.html
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/DateHelper$2.html
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/DateHelper$DateFormats.html
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/DateHelper.html
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/DateHelper.java.html
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/Quadratic.html
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/Quadratic.java.html
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/index.html
+D  raw-data/after/Quadratic/CategoryPartition/jacoco-html/org.TestCaseGeneration.cases/index.source.html
+D  raw-data/after/Quadratic/CategoryPartition/jacoco.csv
+D  raw-data/after/Quadratic/CategoryPartition/pit.log.gz
+D  raw-data/after/Quadratic/CategoryPartition/pitest/index.html
+D  raw-data/after/Quadratic/CategoryPartition/pitest/mutations.xml
+D  raw-data/after/Quadratic/CategoryPartition/pitest/org.TestCaseGeneration.cases/Quadratic.java.html
+D  raw-data/after/Quadratic/CategoryPartition/pitest/org.TestCaseGeneration.cases/index.html
+D  raw-data/after/Quadratic/CategoryPartition/pitest/style.css
+D  raw-data/after/Quadratic/CategoryPartition/run1/gradle.log.gz
+D  raw-data/after/Quadratic/CategoryPartition/run1/jacoco.xml
+D  raw-data/after/Quadratic/CategoryPartition/run1/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCategoryPartitionTest.xml.gz
+D  raw-data/after/Quadratic/CategoryPartition/run2/gradle.log.gz
+D  raw-data/after/Quadratic/CategoryPartition/run2/jacoco.xml
+D  raw-data/after/Quadratic/CategoryPartition/run2/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCategoryPartitionTest.xml.gz
+D  raw-data/after/Quadratic/CategoryPartition/run3/gradle.log.gz
+D  raw-data/after/Quadratic/CategoryPartition/run3/jacoco.xml
+D  raw-data/after/Quadratic/CategoryPartition/run3/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCategoryPartitionTest.xml.gz
+D  raw-data/after/Quadratic/CategoryPartition/run4/gradle.log.gz
+D  raw-data/after/Quadratic/CategoryPartition/run4/jacoco.xml
+D  raw-data/after/Quadratic/CategoryPartition/run4/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCategoryPartitionTest.xml.gz
+D  raw-data/after/Quadratic/CategoryPartition/run5/gradle.log.gz
+D  raw-data/after/Quadratic/CategoryPartition/run5/jacoco.xml
+D  raw-data/after/Quadratic/CategoryPartition/run5/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCategoryPartitionTest.xml.gz
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/index.html
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/branchfc.gif
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/branchnc.gif
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/branchpc.gif
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/bundle.gif
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/class.gif
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/down.gif
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/greenbar.gif
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/group.gif
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/method.gif
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/package.gif
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/prettify.css
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/prettify.js
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/redbar.gif
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/report.css
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/report.gif
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/session.gif
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/sort.gif
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/sort.js
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/source.gif
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-resources/up.gif
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/jacoco-sessions.html
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/DateHelper$1.html
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/DateHelper$2.html
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/DateHelper$DateFormats.html
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/DateHelper.html
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/DateHelper.java.html
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/Quadratic.html
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/Quadratic.java.html
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/index.html
+D  raw-data/after/Quadratic/Combinatorial/jacoco-html/org.TestCaseGeneration.cases/index.source.html
+D  raw-data/after/Quadratic/Combinatorial/jacoco.csv
+D  raw-data/after/Quadratic/Combinatorial/pit.log.gz
+D  raw-data/after/Quadratic/Combinatorial/pitest/index.html
+D  raw-data/after/Quadratic/Combinatorial/pitest/mutations.xml
+D  raw-data/after/Quadratic/Combinatorial/pitest/org.TestCaseGeneration.cases/Quadratic.java.html
+D  raw-data/after/Quadratic/Combinatorial/pitest/org.TestCaseGeneration.cases/index.html
+D  raw-data/after/Quadratic/Combinatorial/pitest/style.css
+D  raw-data/after/Quadratic/Combinatorial/run1/gradle.log.gz
+D  raw-data/after/Quadratic/Combinatorial/run1/jacoco.xml
+D  raw-data/after/Quadratic/Combinatorial/run1/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCombinatorialTest.xml.gz
+D  raw-data/after/Quadratic/Combinatorial/run2/gradle.log.gz
+D  raw-data/after/Quadratic/Combinatorial/run2/jacoco.xml
+D  raw-data/after/Quadratic/Combinatorial/run2/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCombinatorialTest.xml.gz
+D  raw-data/after/Quadratic/Combinatorial/run3/gradle.log.gz
+D  raw-data/after/Quadratic/Combinatorial/run3/jacoco.xml
+D  raw-data/after/Quadratic/Combinatorial/run3/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCombinatorialTest.xml.gz
+D  raw-data/after/Quadratic/Combinatorial/run4/gradle.log.gz
+D  raw-data/after/Quadratic/Combinatorial/run4/jacoco.xml
+D  raw-data/after/Quadratic/Combinatorial/run4/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCombinatorialTest.xml.gz
+D  raw-data/after/Quadratic/Combinatorial/run5/gradle.log.gz
+D  raw-data/after/Quadratic/Combinatorial/run5/jacoco.xml
+D  raw-data/after/Quadratic/Combinatorial/run5/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCombinatorialTest.xml.gz
+D  raw-data/after/Quadratic/Combined/jacoco-html/index.html
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/branchfc.gif
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/branchnc.gif
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/branchpc.gif
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/bundle.gif
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/class.gif
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/down.gif
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/greenbar.gif
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/group.gif
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/method.gif
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/package.gif
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/prettify.css
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/prettify.js
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/redbar.gif
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/report.css
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/report.gif
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/session.gif
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/sort.gif
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/sort.js
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/source.gif
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-resources/up.gif
+D  raw-data/after/Quadratic/Combined/jacoco-html/jacoco-sessions.html
+D  raw-data/after/Quadratic/Combined/jacoco-html/org.TestCaseGeneration.cases/DateHelper$1.html
+D  raw-data/after/Quadratic/Combined/jacoco-html/org.TestCaseGeneration.cases/DateHelper$2.html
+D  raw-data/after/Quadratic/Combined/jacoco-html/org.TestCaseGeneration.cases/DateHelper$DateFormats.html
+D  raw-data/after/Quadratic/Combined/jacoco-html/org.TestCaseGeneration.cases/DateHelper.html
+D  raw-data/after/Quadratic/Combined/jacoco-html/org.TestCaseGeneration.cases/DateHelper.java.html
+D  raw-data/after/Quadratic/Combined/jacoco-html/org.TestCaseGeneration.cases/Quadratic.html
+D  raw-data/after/Quadratic/Combined/jacoco-html/org.TestCaseGeneration.cases/Quadratic.java.html
+D  raw-data/after/Quadratic/Combined/jacoco-html/org.TestCaseGeneration.cases/index.html
+D  raw-data/after/Quadratic/Combined/jacoco-html/org.TestCaseGeneration.cases/index.source.html
+D  raw-data/after/Quadratic/Combined/jacoco.csv
+D  raw-data/after/Quadratic/Combined/pit.log.gz
+D  raw-data/after/Quadratic/Combined/pitest/index.html
+D  raw-data/after/Quadratic/Combined/pitest/mutations.xml
+D  raw-data/after/Quadratic/Combined/pitest/org.TestCaseGeneration.cases/Quadratic.java.html
+D  raw-data/after/Quadratic/Combined/pitest/org.TestCaseGeneration.cases/index.html
+D  raw-data/after/Quadratic/Combined/pitest/style.css
+D  raw-data/after/Quadratic/Combined/run1/gradle.log.gz
+D  raw-data/after/Quadratic/Combined/run1/jacoco.xml
+D  raw-data/after/Quadratic/Combined/run1/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCategoryPartitionTest.xml.gz
+D  raw-data/after/Quadratic/Combined/run1/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCombinatorialTest.xml.gz
+D  raw-data/after/Quadratic/Combined/run1/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticMetamorphicTest.xml.gz
+D  raw-data/after/Quadratic/Combined/run2/gradle.log.gz
+D  raw-data/after/Quadratic/Combined/run2/jacoco.xml
+D  raw-data/after/Quadratic/Combined/run2/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCategoryPartitionTest.xml.gz
+D  raw-data/after/Quadratic/Combined/run2/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCombinatorialTest.xml.gz
+D  raw-data/after/Quadratic/Combined/run2/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticMetamorphicTest.xml.gz
+D  raw-data/after/Quadratic/Combined/run3/gradle.log.gz
+D  raw-data/after/Quadratic/Combined/run3/jacoco.xml
+D  raw-data/after/Quadratic/Combined/run3/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCategoryPartitionTest.xml.gz
+D  raw-data/after/Quadratic/Combined/run3/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCombinatorialTest.xml.gz
+D  raw-data/after/Quadratic/Combined/run3/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticMetamorphicTest.xml.gz
+D  raw-data/after/Quadratic/Combined/run4/gradle.log.gz
+D  raw-data/after/Quadratic/Combined/run4/jacoco.xml
+D  raw-data/after/Quadratic/Combined/run4/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCategoryPartitionTest.xml.gz
+D  raw-data/after/Quadratic/Combined/run4/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCombinatorialTest.xml.gz
+D  raw-data/after/Quadratic/Combined/run4/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticMetamorphicTest.xml.gz
+D  raw-data/after/Quadratic/Combined/run5/gradle.log.gz
+D  raw-data/after/Quadratic/Combined/run5/jacoco.xml
+D  raw-data/after/Quadratic/Combined/run5/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCategoryPartitionTest.xml.gz
+D  raw-data/after/Quadratic/Combined/run5/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticCombinatorialTest.xml.gz
+D  raw-data/after/Quadratic/Combined/run5/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticMetamorphicTest.xml.gz
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/index.html
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/branchfc.gif
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/branchnc.gif
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/branchpc.gif
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/bundle.gif
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/class.gif
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/down.gif
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/greenbar.gif
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/group.gif
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/method.gif
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/package.gif
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/prettify.css
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/prettify.js
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/redbar.gif
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/report.css
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/report.gif
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/session.gif
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/sort.gif
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/sort.js
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/source.gif
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-resources/up.gif
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/jacoco-sessions.html
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/DateHelper$1.html
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/DateHelper$2.html
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/DateHelper$DateFormats.html
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/DateHelper.html
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/DateHelper.java.html
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/Quadratic.html
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/Quadratic.java.html
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/index.html
+D  raw-data/after/Quadratic/Metamorphic/jacoco-html/org.TestCaseGeneration.cases/index.source.html
+D  raw-data/after/Quadratic/Metamorphic/jacoco.csv
+D  raw-data/after/Quadratic/Metamorphic/pit.log.gz
+D  raw-data/after/Quadratic/Metamorphic/pitest/index.html
+D  raw-data/after/Quadratic/Metamorphic/pitest/mutations.xml
+D  raw-data/after/Quadratic/Metamorphic/pitest/org.TestCaseGeneration.cases/Quadratic.java.html
+D  raw-data/after/Quadratic/Metamorphic/pitest/org.TestCaseGeneration.cases/index.html
+D  raw-data/after/Quadratic/Metamorphic/pitest/style.css
+D  raw-data/after/Quadratic/Metamorphic/run1/gradle.log.gz
+D  raw-data/after/Quadratic/Metamorphic/run1/jacoco.xml
+D  raw-data/after/Quadratic/Metamorphic/run1/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticMetamorphicTest.xml.gz
+D  raw-data/after/Quadratic/Metamorphic/run2/gradle.log.gz
+D  raw-data/after/Quadratic/Metamorphic/run2/jacoco.xml
+D  raw-data/after/Quadratic/Metamorphic/run2/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticMetamorphicTest.xml.gz
+D  raw-data/after/Quadratic/Metamorphic/run3/gradle.log.gz
+D  raw-data/after/Quadratic/Metamorphic/run3/jacoco.xml
+D  raw-data/after/Quadratic/Metamorphic/run3/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticMetamorphicTest.xml.gz
+D  raw-data/after/Quadratic/Metamorphic/run4/gradle.log.gz
+D  raw-data/after/Quadratic/Metamorphic/run4/jacoco.xml
+D  raw-data/after/Quadratic/Metamorphic/run4/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticMetamorphicTest.xml.gz
+D  raw-data/after/Quadratic/Metamorphic/run5/gradle.log.gz
+D  raw-data/after/Quadratic/Metamorphic/run5/jacoco.xml
+D  raw-data/after/Quadratic/Metamorphic/run5/junit/TEST-org.TestCaseGeneration.cases.QuadraticTests.QuadraticMetamorphicTest.xml.gz
+D  raw-data/after/RESULTS.md
+D  raw-data/after/before_after.csv
+D  raw-data/after/compile.log
+D  raw-data/after/environment.txt
+D  raw-data/after/mutants.csv
+D  raw-data/after/runs.csv
+D  raw-data/after/source-changes.diff
+D  raw-data/after/source-manifest.csv
+D  raw-data/after/summary.csv
+D  raw-data/after/test_invocations.csv
+D  raw-data/after/uncovered_branches.csv
+
+Gradle configuration:
+plugins {
+    id("java");
+    id("info.solidsoft.pitest") version "1.19.0"
+    jacoco
+
+}
+
+group = "org.TestCaseGeneration"
+version = "1.0-SNAPSHOT"
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation(platform("org.junit:junit-bom:6.0.0"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    implementation("org.apache.commons:commons-numbers-complex:1.3")
+
+    compileOnly("com.google.android:android:4.1.1.4")
+    testImplementation("com.google.android:android:4.1.1.4")
+    testImplementation("org.mockito:mockito-core:5.24.0")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    finalizedBy(tasks.jacocoTestReport)
+}
+
+
+jacoco {
+    toolVersion = "0.8.15"
+    reportsDirectory = layout.buildDirectory.dir("customJacocoReportDir")
+}
+
+tasks.jacocoTestReport {
+    reports {
+        xml.required = true
+        csv.required = true
+        html.outputLocation = layout.buildDirectory.dir("jacocoHtml")
+    }
+}
+
+// AI was used to help setup pit. Specifically to setup the testing of multiple different tests at the same time
+pitest {
+    junit5PluginVersion.set("1.2.2")
+    skipFailingTests.set(true)
+
+    val selectedClass = project.findProperty("pitClass")?.toString()
+        ?: "org.TestCaseGeneration.cases.Quadratic"
+
+    targetClasses.set(setOf(selectedClass))
+
+    val selectedTests = project.findProperty("pitFilter")?.toString()
+        ?: if (selectedClass == "org.TestCaseGeneration.cases.DateHelper")
+            "org.TestCaseGeneration.cases.DataHelperTests.DateHelper*Test*"
+        else
+            "org.TestCaseGeneration.cases.QuadraticTests.*Test"
+
+    targetTests.set(setOf(selectedTests))
+
+    println("PIT target tests: $selectedTests")
+
+    verbose.set(false)
+    threads.set(1)
+    outputFormats.set(setOf("HTML", "XML"))
+    timestampedReports.set(false)
+}
+
+
+gradle.properties:
+# AI was used to help setup gradle build which needed this
+org.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8
+

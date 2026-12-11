@@ -47,19 +47,23 @@ pitest {
     junit5PluginVersion.set("1.2.2")
     skipFailingTests.set(true)
 
-    targetClasses.set(
-        setOf("org.TestCaseGeneration.cases.Quadratic")
-    )
+    val selectedClass = project.findProperty("pitClass")?.toString()
+        ?: "org.TestCaseGeneration.cases.Quadratic"
+
+    targetClasses.set(setOf(selectedClass))
 
     val selectedTests = project.findProperty("pitFilter")?.toString()
-        ?: "org.TestCaseGeneration.cases.QuadraticTests.*Test"
+        ?: if (selectedClass == "org.TestCaseGeneration.cases.DateHelper")
+            "org.TestCaseGeneration.cases.DataHelperTests.DateHelper*Test*"
+        else
+            "org.TestCaseGeneration.cases.QuadraticTests.*Test"
 
     targetTests.set(setOf(selectedTests))
 
     println("PIT target tests: $selectedTests")
 
-    verbose.set(true)
-    threads.set(2)
+    verbose.set(false)
+    threads.set(1)
     outputFormats.set(setOf("HTML", "XML"))
     timestampedReports.set(false)
 }

@@ -24,8 +24,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class PrettyifyDateTest {
 
 
-    // 2 for pairwise
-    public static int order = 4;
 
     /**
      * Ensure the combination of blocks is valid
@@ -50,8 +48,8 @@ public class PrettyifyDateTest {
      *  that the specific behaviour is being covered
      * @return combos
      */
-    private static HashMap<TestCaseInfo, Boolean> generateCombos() {
-        HashMap<TestCaseInfo, Boolean> combos = new HashMap<>();
+    static LinkedHashMap<TestCaseInfo, Boolean> generateCombos(int order) {
+        LinkedHashMap<TestCaseInfo, Boolean> combos = new LinkedHashMap<>();
 
         for (InputType type: InputType.values()) {
             for (Validity valid: Validity.values()) {
@@ -98,37 +96,8 @@ public class PrettyifyDateTest {
      *
      * @return a stream to be used by the parameterized test
      */
-    public static Stream<Arguments> generateTestCaseInputs() {
-        return DateHelperUtility.generateTestCaseInputs(generateCombos());
-    }
-
-    /**
-     * Use the stream of inputs to test the dates
-     * @param timestamp
-     * @param test
-     */
-    @ParameterizedTest
-    @MethodSource("generateTestCaseInputs")
-    void testPrettifyDate(Object timestamp, TestCaseInfo test) {
-
-        if (test.validity() == Validity.INVALID) {
-            assertThrows(
-                    NumberFormatException.class, () -> prettifyDate((String) timestamp)
-            );
-        } else {
-            String dateFormat;
-            if (test.date() == Date.TODAY) {
-                dateFormat = "hh:mm a";
-            } else {
-                dateFormat = "dd MMM hh:mm a";
-            }
-            String expected = new SimpleDateFormat(dateFormat).format(Long.parseLong(timestamp.toString()));
-            if (test.type() == InputType.LONG) {
-                assertEquals(expected, prettifyDate((long) timestamp));
-            } else {
-                assertEquals(expected, prettifyDate((String) timestamp));
-            }
-        }
+    public static Stream<Arguments> generateTestCaseInputs(int order) {
+        return DateHelperUtility.generateTestCaseInputs(PrettyifyDateTest.generateCombos(order));
     }
 
 

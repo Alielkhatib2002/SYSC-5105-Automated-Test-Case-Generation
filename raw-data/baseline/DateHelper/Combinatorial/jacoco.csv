@@ -1,0 +1,6 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Automated_Test_Case_Generation,org.TestCaseGeneration.cases,DateHelper.new DatePickerDialog.OnDateSetListener() {...},41,0,2,0,7,0,3,0,2,0
+Automated_Test_Case_Generation,org.TestCaseGeneration.cases,Quadratic,319,0,34,0,73,0,24,0,7,0
+Automated_Test_Case_Generation,org.TestCaseGeneration.cases,DateHelper,63,321,0,6,13,70,4,20,4,17
+Automated_Test_Case_Generation,org.TestCaseGeneration.cases,DateHelper.new TimePickerDialog.OnTimeSetListener() {...},55,0,4,0,10,0,4,0,2,0
+Automated_Test_Case_Generation,org.TestCaseGeneration.cases,DateHelper.DateFormats,0,322,0,0,0,24,0,3,0,3

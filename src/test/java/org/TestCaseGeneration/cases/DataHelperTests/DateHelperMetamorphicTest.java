@@ -58,6 +58,94 @@ public class DateHelperMetamorphicTest {
         assertEquals(-originalDateResult, newDateResult);
     }
 
+    /**
+     * Check if getHoursBetweenTwoDate is equal to getDaysBetweenTwoDate for  the same date after converting hours to minutes
+     * @param days
+     */
+    @ParameterizedTest
+    @MethodSource("generateValuesForDataReversalRelation")
+    void testTimeBetweenMinuteToHours(int days){
+        Calendar calendar;
+        calendar = Calendar.getInstance();
+        calendar.clear();
+        calendar.set(2002, Calendar.AUGUST, 21, 10, 30);
+
+        DateHelper.DateFormats targetFormat = DateHelper.DateFormats.D_DDMMYYYYHHMMA;
+
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(targetFormat.getDateFormat());
+
+        String originalDate = simpleDateFormat.format(calendar.getTime());
+
+        calendar.add(Calendar.DAY_OF_MONTH, days);
+
+        String modifiedDate = simpleDateFormat.format(calendar.getTime());
+
+        Long hourDiff = DateHelper.getHoursBetweenTwoDate(modifiedDate, originalDate, targetFormat);
+        Long minDiff = DateHelper.getMinutesBetweenTwoDates(modifiedDate, originalDate, targetFormat);
+
+        assertNotNull(hourDiff);
+        assertEquals(hourDiff * 60, minDiff);
+    }
+
+    /**
+     * Check if getHoursBetweenTwoDate is equal to getDaysBetweenTwoDate for  the same date after converting days to hours
+     * @param days
+     */
+    @ParameterizedTest
+    @MethodSource("generateValuesForDataReversalRelation")
+    void testTimeBetweenDaysToHours(int days){
+        Calendar calendar;
+        calendar = Calendar.getInstance();
+        calendar.clear();
+        calendar.set(2002, Calendar.AUGUST, 21, 10, 30);
+
+        DateHelper.DateFormats targetFormat = DateHelper.DateFormats.D_DDMMYYYYHHMMA;
+
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(targetFormat.getDateFormat());
+
+        String originalDate = simpleDateFormat.format(calendar.getTime());
+
+        calendar.add(Calendar.DAY_OF_MONTH, days);
+
+        String modifiedDate = simpleDateFormat.format(calendar.getTime());
+
+        Long hourDiff = DateHelper.getHoursBetweenTwoDate(modifiedDate, originalDate, targetFormat);
+        Long dayDiff = DateHelper.getDaysBetweenTwoDate(modifiedDate, originalDate, targetFormat);
+
+        assertNotNull(dayDiff);
+        assertEquals(hourDiff, dayDiff  * 24);
+    }
+
+    /**
+     * Check if getMinutesBetweenTwoDates is equal to getDaysBetweenTwoDate for  the same date after converting days to minutes
+     * @param days
+     */
+    @ParameterizedTest
+    @MethodSource("generateValuesForDataReversalRelation")
+    void testTimeBetweenDaysToMinutess(int days){
+        Calendar calendar;
+        calendar = Calendar.getInstance();
+        calendar.clear();
+        calendar.set(2002, Calendar.AUGUST, 21, 10, 30);
+
+        DateHelper.DateFormats targetFormat = DateHelper.DateFormats.D_DDMMYYYYHHMMA;
+
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(targetFormat.getDateFormat());
+
+        String originalDate = simpleDateFormat.format(calendar.getTime());
+
+        calendar.add(Calendar.DAY_OF_MONTH, days);
+
+        String modifiedDate = simpleDateFormat.format(calendar.getTime());
+
+        Long minDiff = DateHelper.getMinutesBetweenTwoDates(modifiedDate, originalDate, targetFormat);
+        Long dayDiff = DateHelper.getDaysBetweenTwoDate(modifiedDate, originalDate, targetFormat);
+
+
+        assertNotNull(dayDiff);
+        assertEquals(minDiff, dayDiff  * 24 * 60);
+    }
+
     private static Stream<Arguments> generateParseAfterDesiredFormatArgs(){
         long timestamp = 1796601808; //Got this from timestamp generator online called bairesdev
 

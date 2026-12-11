@@ -12,6 +12,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 
 import java.text.SimpleDateFormat;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.stream.Stream;
 
 import static org.TestCaseGeneration.cases.DateHelper.getDateOnly;
@@ -30,8 +31,8 @@ public class DateOnlyLongTest {
      * characteristics
      * @return a map of test input combinations
      */
-    private static HashMap<TestCaseInfo, Boolean> generateCombosForLongDateOnly() {
-        HashMap<TestCaseInfo, Boolean> combos = new HashMap<>();
+    private static LinkedHashMap<TestCaseInfo, Boolean> generateCombosForLongDateOnly() {
+        LinkedHashMap<TestCaseInfo, Boolean> combos = new LinkedHashMap<>();
 
         // Only two characteristigs, so this covers pairwise and category partition
         for (Date date: Date.values()) {
@@ -49,22 +50,9 @@ public class DateOnlyLongTest {
      * to generate testcases
      * @return stream of agruments to be used by parameterized test
      */
-    private static Stream<Arguments> generateTestCaseInputs() {
+    public static Stream<Arguments> generateTestCaseInputs() {
         return DateHelperUtility.generateTestCaseInputs(generateCombosForLongDateOnly());
     }
 
-    /**
-     * Uses the stream of inputs to test getDateOnly
-     * @param timestamp used as an input for the test
-     * @param test used for logging
-     */
-    @ParameterizedTest
-    @MethodSource("generateTestCaseInputs")
-    void testGetDateOnly(Object timestamp, TestCaseInfo test) {
 
-        String dateFormat = "dd/MM/yyyy";
-        String expected = new SimpleDateFormat(dateFormat).format(Long.parseLong(timestamp.toString()));
-        assertEquals(expected, getDateOnly((long) timestamp));
-
-    }
 }
