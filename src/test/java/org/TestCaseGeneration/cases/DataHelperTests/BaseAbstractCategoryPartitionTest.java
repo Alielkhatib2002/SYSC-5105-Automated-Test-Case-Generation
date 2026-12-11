@@ -181,6 +181,10 @@ public abstract class BaseAbstractCategoryPartitionTest {
 
     }
 
+    /**
+     * Uses the stream of inputs to test getTimeOnly
+     * @param timeValMillis
+     */
     @ParameterizedTest
     @MethodSource("timeOnlyStream")
     void testGetTime(long timeValMillis){
@@ -209,6 +213,11 @@ public abstract class BaseAbstractCategoryPartitionTest {
         assertEquals(expected, actualResult);
     }
 
+    /**
+     * Uses tomorrow stream and test
+     * @param today
+     * @param tomorrow
+     */
     @ParameterizedTest
     @MethodSource("tomorrowStream")
     void testGetTomorrow(String today, String tomorrow){
@@ -287,6 +296,9 @@ public abstract class BaseAbstractCategoryPartitionTest {
 
     }
 
+    /**
+     * Tests all date formats for get desired format
+     */
     @Test
     void testGetDesiredFormat() {
         for (DateFormats dateFormat: DateFormats.values()) {
@@ -296,6 +308,7 @@ public abstract class BaseAbstractCategoryPartitionTest {
     }
 
 
+    // The rest of the functions just call getstreams from the helper classes. The order depends on if combinatorial or category is being selected
     public static Stream<Arguments> prettifyStream(){
         if (testType == TestType.CATEGORY) {
             return PrettyifyDateTest.generateTestCaseInputs(4);
