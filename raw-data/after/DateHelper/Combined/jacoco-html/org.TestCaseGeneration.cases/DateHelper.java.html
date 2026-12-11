@@ -234,8 +234,8 @@ import java.util.concurrent.TimeUnit;
     }
 
     public static String getDesiredFormat(DateFormats formats) {
-<span class="nc" id="L237">        SimpleDateFormat format = new SimpleDateFormat(formats.getDateFormat(), Locale.getDefault());</span>
-<span class="nc" id="L238">        return format.format(new Date());</span>
+<span class="fc" id="L237">        SimpleDateFormat format = new SimpleDateFormat(formats.getDateFormat(), Locale.getDefault());</span>
+<span class="fc" id="L238">        return format.format(new Date());</span>
     }
 
     public static String getDesiredFormat(DateFormats formats, long date) {
