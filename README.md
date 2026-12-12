@@ -1,110 +1,79 @@
-ALL CHARACTERISTIC UTILIZATIONS:
+Quadratic Solver Characteristics and Blocks
+| Chracteristics | Blocks | constraints |
+| --- | --- | -- |
+| a value | Negative, Zero, Positive, Invalid | Invalid means ResultType=NULL |
+| b value | Negative, Zero, Positive, Invalid | Invalid means ResultType=NULL |
+| c value | Negative, Zero, Positive, Invalid | Invalid means ResultType=NULL |
+| Result Type | One Root, Two Roots, Complex Roots, Null | Null means a, b, or c is INVALID | 
 
-DateHelperCombinatorialTest:
+Quadratic Validate Input Characteristics and Blocks
+| Chracteristics | Blocks | constraints |
+| --- | --- | -- |
+| input value | overflow, no overflow |
 
-parseAnyDateCombinations [Dateformats]
-generateGetTomorrrowCombinations[DateBlock, LeepYearStatus]
-generateTimeCombinations [Hour, Minute, SecondsBlock, DateBlock]
-parseDateGenerator [DateValidity, DateFormats]
+Date Helper Characteristics and Blocks.
 
---------------------------------------------------------------------
-DateAndTimeTest:
+PrettyifyDate Characteristics and Blocks
+| Chracteristics | Blocks | constraints |
+| --- | --- | -- |
+| Validity | Valid, Invalid | Invalid means type is String |
+| Type | Long, String | |
+| Date | Negative, Zero, Positive, Invalid | Invalid is combined with String and Invalid validity|
+| Time | Right Before Midnight, Midnight, Right Before Noon, Noon |
 
-isValidCombo[Validity, InputType, Time]
-generateCombos [InputType, Validity, Time]
-
---------------------------------------------------------------------
-DateHelperUtility:
-generateTimeStampLong [TestCaseInfo]
-generateTimeStampString [TestCaseInfo]
-generateTestCaseInputs [TestCaseInfo]
-
---------------------------------------------------------------------
-GetDesiredFormatTest
-generateTestCaseInputs [TestCaseInfo, Dateformats]
-
---------------------------------------------------------------------
-GetTomorrowTest:
-generateGetTomorrrowCombinations [DateBlock, LeepYearStatus]
-
---------------------------------------------------------------------
-ParseAnyDateTest:
-parseAnyDateCombinations [DateFormats]
-
---------------------------------------------------------------------
-ParseDateTest:
-parseDateGenerator [DateValidity, DateFormats]
-
---------------------------------------------------------------------
-PrettyifyDateTest:
-isValidCombo [InputType, Validity, Date, Time]
-generateCombos [InputType, Validity, Time, Date, TestCaseInfo]
-
---------------------------------------------------------------------
-TimeDifferenceTest
-generateTimeDifferenceInputs [TimeDifferenceTestCaseInfo, TimeDifference, DateFormats, HourValidity, DayDifference]
-generateTimeDifferenceTestCaseInputs [TimeDifferenceTestCaseInfo]
+GetDateAndTime Characteristics and Blocks
+| Chracteristics | Blocks | constraints |
+| --- | --- | -- |
+| Validity | Valid, Invalid | Invalid means type is String |
+| Type | Long, String | |
+| Date | Negative, Zero, Positive, Invalid | Invalid is combined with String and Invalid validity|
 
 
-TimeOnlyTest:
-generateTimeCombinations [Hour, Minutes, SecondsBlock, DateBlock]
-generateCharacteristicCombos [TimeTestCaseInfo]
+GetDateOnly Characteristics and Blocks
+| Chracteristics | Blocks | constraints |
+| --- | --- | -- |
+| Date | Negative, Zero, Positive, Invalid | 
+| Time | Right Before Midnight, Midnight, Right Before Noon, Noon |
+
+GetTimeOnly Characteristics and Blocks
+| Chracteristics | Blocks | constraints |
+| --- | --- | -- |
+| Date | NORMAL_DAY, END_MONTH, LEAP_DAY, END_YEAR | 
+| Hour |  MORNING, AFTERNOON, NOON, MIDNIGHT, NIGHT |
+| Min | MINUTE_ZERO, ONE_MINUTE_AFTER_START, MIDDLE_MINUTE_IN_HOUR, END_MINUTE_IN_HOUR |
+| Seconds | START, MIDDLE, END |
+
+GetTomorrow Characteristics and Blocks
+| Chracteristics | Blocks | constraints |
+| --- | --- | -- |
+| Date | NORMAL_DAY, END_MONTH, LEAP_DAY, END_YEAR | Leap day has to occur during leap year |
+| LeapYearStatus |  LEAP_YEAR, NOT_LEAP_YEAR |
+
+ParseAnyDate Characteristics and Blocks
+| Chracteristics | Blocks | constraints |
+| --- | --- | -- |
+| DateValidity | VALID, INVALID |
+| DateFormat | all 40+ formats in DateHelper enum |
+
+ParseAnyDate Characteristics and Blocks
+| Chracteristics | Blocks | constraints |
+| --- | --- | -- |
+| DateFormat | all 40+ formats in DateHelper enum |
+
+GetHoursBetweenTwoDates, GetMinutesBetweenTwoDates, GetHoursDaysTwoDates Characteristics and Blocks
+| Chracteristics | Blocks | constraints |
+| --- | --- | -- |
+| DateFormat | all 40+ formats in DateHelper enum |
+| Hour Validity of 1st date | Negative Hour, Hour Over24, Other Invalid, Valid |
+| Hour Validity of 2nd date | Negative Hour, Hour Over24, Other Invalid, Valid |
+| Time Difference | Less Than, Equals To, Greater Than |
+| Day Difference | Same Day, Different Day |
+
+GetDesiredFormat Characteristics and Blocks
+| Chracteristics | Blocks | constraints |
+| --- | --- | -- |
+| Date | Negative, Zero, Positive, Invalid |
+| Time | Right Before Midnight, Midnight, Right Before Noon, Noon |
 
 
---------------------------------------------------------------------
-ALL RECORDS: 
-
-DateOnlyTestCaseInfo:
-DateFormat, Day,  Month, Year
-
-TestCaseInfo:
-InputType, Validity, Date, Time
-
-TimeDifferenceTestCaseInfo:
-TimeDifference, DateFormats, HourValidity, HourValidity, DayDifference
-
-TimeTestCaseInfo:
-DateBlock, Hour, Minute, SecondsBlock
-
-----------------------------------------------------------------
-
-ALL CHARACTERISTICS [DATEHELPER]:
-
-Date:
-BEFORE_TODAY, TODAY, AFTER_TODAY
-
-DateBlock:
-NORMAL_DAY, END_MONTH, LEAP_DAY, END_YEAR
-
-DateValidity:
-VALID, INVALID
-
-DayDifferennce:
-SAME_DAY, DIFFERENT_DAY
-
-Hour: 
-MORNING, AFTERNOON, NOON, MIDNIGHT, NIGHT
-
-HourValidity:
-NEGATIVE_HOUR, HOUR_OVER_24, OTHER_INVALID, VALID
-
-InputType:
-LONG, STRING
-
-LeapYearStatus:
-LEAP_YEAR, NOT_LEAP_YEAR
-
-Minute:
-MINUTE_ZERO, ONE_MINUTE_AFTER_START, MIDDLE_MINUTE_IN_HOUR, END_MINUTE_IN_HOUR
-
-SecondsBlock:
-START, MIDDLE, END
-
-Time: 
-RIGHT_BEFORE_MIDNIGHT, MIDNIGHT, RIGHT_BEFORE_NOON, NOON
-
-TimeDifference:
-LESS_THAN, EQUALS_TO, GREATER_THAN
-
-Validity:
-VALID, INVALID
+Others that were testing only had 1 characteristic, and did not really need blocks.
