@@ -28,10 +28,30 @@ GetTomorrowTest:
 generateGetTomorrrowCombinations [DateBlock, LeepYearStatus]
 
 --------------------------------------------------------------------
+ParseAnyDateTest:
+parseAnyDateCombinations [DateFormats]
+
+--------------------------------------------------------------------
+ParseDateTest:
+parseDateGenerator [DateValidity, DateFormats]
+
+--------------------------------------------------------------------
+PrettyifyDateTest:
+isValidCombo [InputType, Validity, Date, Time]
+generateCombos [InputType, Validity, Time, Date, TestCaseInfo]
+
+--------------------------------------------------------------------
+TimeDifferenceTest
+generateTimeDifferenceInputs [TimeDifferenceTestCaseInfo, TimeDifference, DateFormats, HourValidity, DayDifference]
+generateTimeDifferenceTestCaseInputs [TimeDifferenceTestCaseInfo]
+
+
+TimeOnlyTest:
+generateTimeCombinations [Hour, Minutes, SecondsBlock, DateBlock]
+generateCharacteristicCombos [TimeTestCaseInfo]
 
 
 --------------------------------------------------------------------
-
 ALL RECORDS: 
 
 DateOnlyTestCaseInfo:
