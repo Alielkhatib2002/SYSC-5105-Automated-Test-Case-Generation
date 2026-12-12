@@ -37,6 +37,11 @@ To run the all the tests on powershell:
 .\gradlew.bat test
 ```
 
+To run on mac: 
+```bash
+sed -i '' 's/\r$//' gradlew && chmod +x gradlew && ./gradlew test
+```
+
 The Results for the testcases is available in raw-data/after/RESULTS.md
 
  
