@@ -37,6 +37,6 @@ To run the all the tests on powershell:
 .\gradlew.bat test
 ```
 
-
+The Results for the testcases is available in raw-data/after/RESULTS.md
 
  
